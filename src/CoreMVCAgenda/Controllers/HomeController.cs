@@ -1,5 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using CoreMVCApp.Models;
+
+using Microsoft.AspNetCore.Authorization;
+using CoreMVCAgenda.Infrastructure;
+using CoreMVCAgenda.Domain.Entities;
 
 namespace CoreMVCAgenda.Controllers
 {
@@ -13,10 +16,10 @@ namespace CoreMVCAgenda.Controllers
             
             //to the method
             ///********
-            var entry = new User() { username = "John", email = "jonh@Winston" };
+            //var entry = new user() { username = "John", email = "jonh@Winston" };
 
-            context.Add(entry);
-            context.SaveChanges();
+            //context.Add(entry);
+            //context.SaveChanges();
         }
 
         public IActionResult Index()

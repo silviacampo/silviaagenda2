@@ -1,0 +1,116 @@
+﻿@*@inherits CoreMVCAgenda.Views.Models.ViewClasses.FormatEventStatusView*@
+@using CoreMVCAgenda.Resources;
+@model CoreMVCAgenda.Models.ListViewModel<CoreMVCAgenda.Domain.Entities.aevent>
+@{
+    ViewBag.Title = Events.ListTitle;
+    // UrlHelper url = new UrlHelper(HttpContext.Current.Request.RequestContext);
+    String createUrl = "";// url.RouteUrl(new { Controller = "Events", Action = "Create" });
+}
+
+<style>
+    .bootbox-body .tdWLinks {
+        display: none;
+    }
+</style>
+<script>
+    function gettoken() {
+        var tokenTag = '@Html.AntiForgeryToken()'
+        var token = $(tokenTag).val()
+        return token
+    }
+    function errorHappens() {
+        $('.bottom-right').notify({ message: { text: "@Events.eventDeleteErrorMsg"} }).show();
+    }
+    $(document).on("click", ".deleteLink", function (e) {
+        var link = $(this).attr("href"); // "get" the intended link in a var
+        var html = $(this).parents('.list-group-item');
+        e.preventDefault();
+        bootbox.confirm("@Events.eventDeleteConfirmMsg<br/>" + html.prop('outerHTML'), function (result) {
+            if (result) {
+                var formData = { __RequestVerificationToken: gettoken() };
+                $.ajax({
+                    url: link,
+                    type: "POST",
+                    data: formData,
+                    success: function (data) {
+                        if (data) {
+                            var description = html.find(".list-group-item-heading").text();
+                            html.remove();
+                            $('.bottom-right').notify({ message: { text: description + " @Events.eventDeleteSucessMsg "} }).show();
+                        }
+                        else {
+                            errorHappens();
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        errorHappens();
+                    }
+                });
+            }
+        });
+    });
+</script>
+
+<div class="row">
+    <div class="col-lg-9 col-md-9 col-sm-9 col-xs-9">
+        <h2>
+            @Events.ListTitle
+        </h2>
+    </div>
+    <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+        <p>
+            @Html.ActionLink(Events.addLink, "Create")
+        </p>
+    </div>
+</div>
+@if (Model.Items.Count() == 0)
+{
+    <p>@Events.ListEmpty</p>
+}
+else
+{
+    <ul class="list-group">
+        @foreach (var item in Model.Items)
+        {
+            <li class="list-group-item">
+                <div class="row">
+                    <div class="col-lg-10 col-md-10 col-sm-10 col-xs-12">
+                        <h4 class="list-group-item-heading">
+                            @Html.DisplayFor(modelItem => item.title) -
+                            @Html.DisplayFor(modelItem => item.description)
+                        </h4>
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 tdWLinks">
+                        <a asp-controller="Events" asp-action="Details" asp-route-id="@item.id"> <i class="fa fa-search" alt="@Events.detailsLink"></i></a>
+                        |
+                        <a asp-controller="Events" asp-action="Edit" asp-route-id="@item.id"> <i class="fa fa-pencil" alt="@Events.editLink"></i></a>
+                        |
+                        <a asp-controller="Events" asp-action="Delete" asp-route-id="@item.id" class="deleteLink"> <i class="fa fa-trash-o" alt="@Events.deleteLink"></i></a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <span class="badge">
+                            @Html.DisplayFor(modelItem => item.startTime) -
+                        @Html.DisplayFor(modelItem => item.endTime)
+                    </span> at
+                    @Html.DisplayFor(modelItem => item.location.shortLabel)
+                </div>
+            </div>
+        </li>
+
+            @*
+                @Html.DisplayNameFor(modelItem => item.user.username)
+                @Html.DisplayFor(modelItem => item.user.username)
+            *@
+
+            @*      @Html.DisplayNameFor(modelItem => item.url)
+                @Html.DisplayFor(modelItem => item.url)*@
+
+        }
+    </ul>
+
+    <div class="pager">
+        @*@Html.PageLinks(Model.PagingInfo, x => Url.Action("Index", new { page = x }))*@
+    </div>
+}

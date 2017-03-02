@@ -7,9 +7,9 @@
             @if (User.Identity.IsAuthenticated)
             {
 
-               // Html.RenderAction("Calendar", new { controller = "Events", id = User.Identity.Name });
+               // Html.RenderAction("Calendar", new { controller = "Events", id = User.Claims.First().Value });
 
-                if (User.Identity.Name == "admin")
+                if (User.Claims.First().Value == "admin")
                 {
                     <ul>
                         <li>@Html.ActionLink("Users", "Index", "Users")</li>
@@ -37,9 +37,9 @@
             {
                 <h3>Use the following links:</h3>
 
-              //  Html.RenderAction("UserMenu", new { controller = "Users", username = User.Identity.Name });
+              //  Html.RenderAction("UserMenu", new { controller = "Users", username = User.Claims.First().Value });
 
-                if (User.Identity.Name == "admin")
+                if (User.Claims.First().Value == "admin")
                 {
                     <ul>
                         <li>@Html.ActionLink("Users", "Index", "Users")</li>

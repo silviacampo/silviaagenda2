@@ -1,0 +1,133 @@
+﻿@using CoreMVCAgenda.Resources;
+@model CoreMVCAgenda.Domain.Entities.aevent
+
+@{
+    ViewBag.Title = Events.AddTitle;
+}
+
+<h2>@Events.AddTitle</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.ValidationSummary(true) <!--only display model errors-->
+
+    <fieldset>
+        <legend></legend>
+        <div class="row">
+            <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12">
+                <div class="editor-label">
+                    @Html.LabelFor(model => model.title)
+                </div>
+            </div>
+            <div class="col-lg-10 col-md-9 col-sm-12 col-xs-12">
+                <div class="editor-field">
+                    @Html.EditorFor(model => model.title)
+                    @Html.ValidationMessageFor(model => model.title)
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12">
+                <div class="editor-label">
+                    @Html.LabelFor(model => model.description)
+                </div>
+            </div>
+            <div class="col-lg-10 col-md-9 col-sm-12 col-xs-12">
+                <div class="editor-field">
+                    @Html.EditorFor(model => model.description)
+                    @Html.ValidationMessageFor(model => model.description)
+                </div>
+            </div>
+        </div>
+        @if (User.Identity.Name == "admin")
+        {
+            <div class="row">
+                <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12">
+                    <div class="editor-label">
+                        @Html.LabelFor(model => model.user_id)
+                    </div>
+                </div>
+                <div class="col-lg-10 col-md-9 col-sm-12 col-xs-12">
+
+                    <div class="editor-field">
+                        @Html.DropDownListFor(model => model.user_id, (List<SelectListItem>)ViewBag.users)
+                        @Html.ValidationMessageFor(model => model.user_id)
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+           // Html.RenderAction("UserHiddenField", new { controller = "Users", username = User.Identity.Name });
+        }
+
+        <div class="row">
+            <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12">
+                <div class="editor-label">
+                    @Html.LabelFor(model => model.location_id)
+                </div>
+            </div>
+            <div class="col-lg-5 col-md-5 col-sm-12 col-xs-12">
+                <div class="editor-field">
+                    @Html.EditorFor(model => model.location_id)
+                    @Html.ValidationMessageFor(model => model.location_id)
+                </div>
+
+            </div>
+            <div class="col-lg-5 col-md-4 col-sm-12 col-xs-12">
+                OR
+                @Html.ActionLink(Events.addLocatinLink, "Create", new { controller = "Locations" }, new { target = "_blank" })
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12">
+                <div class="editor-label">
+                    @Html.LabelFor(model => model.startTime)
+                </div>
+            </div>
+            <div class="col-lg-10 col-md-9 col-sm-12 col-xs-12">
+                <div class="editor-field">
+                    @Html.EditorFor(model => model.startTime)
+                    @Html.ValidationMessageFor(model => model.startTime)
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12">
+                <div class="editor-label">
+                    @Html.LabelFor(model => model.endTime)
+                </div>
+            </div>
+            <div class="col-lg-10 col-md-9 col-sm-12 col-xs-12">
+                <div class="editor-field">
+                    @Html.EditorFor(model => model.endTime)
+                    @Html.ValidationMessageFor(model => model.endTime)
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12">
+                <div class="editor-label">
+                    @Html.LabelFor(model => model.url)
+                </div>
+            </div>
+            <div class="col-lg-10 col-md-9 col-sm-12 col-xs-12">
+                <div class="editor-field">
+                    @Html.EditorFor(model => model.url)
+                    @Html.ValidationMessageFor(model => model.url)
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-2 col-md-3 col-sm-1 col-xs-2">
+                <a asp-controller="Events" asp-action="Index"> <i class="fa fa-hand-o-left" alt="@Events.backToListLink"></i></a>
+            </div>
+            <div class="col-lg-10 col-md-9 col-sm-11 col-xs-10">
+                <input type="submit" value="@Events.Save" />
+            </div>
+        </div>
+    </fieldset>
+}
+<script src="~/lib/jquery-unobtrusive/jquery.unobtrusive-ajax.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>

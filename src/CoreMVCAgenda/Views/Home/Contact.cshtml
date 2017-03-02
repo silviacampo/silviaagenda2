@@ -1,17 +1,28 @@
 ﻿@{
     ViewData["Title"] = "Contact";
 }
-<h2>@ViewData["Title"].</h2>
-<h3>@ViewData["Message"]</h3>
+<hgroup class="title">
+    <h1>@ViewData["Title"].</h1>
+    <h2>@ViewData["Message"]</h2>
+</hgroup>
 
-<address>
-    One Microsoft Way<br />
-    Redmond, WA 98052-6399<br />
-    <abbr title="Phone">P:</abbr>
-    425.555.0100
-</address>
+<article>
+    <p>
+        <header>
+            <h3>Email</h3>
+        </header>
+    <p>
+        <span><a href="mailto:silvia@silviacampo.com">silvia at silviacampo.com</a></span>
+    </p>
+    </p>
 
-<address>
-    <strong>Support:</strong> <a href="mailto:Support@example.com">Support@example.com</a><br />
-    <strong>Marketing:</strong> <a href="mailto:Marketing@example.com">Marketing@example.com</a>
-</address>
+</article>
+
+@*<aside>
+        <h3>More Info</h3>
+        <ul>
+            <li>@Html.ActionLink("Home", "Index", "Home")</li>
+            <li>@Html.ActionLink("About", "About", "Home")</li>
+            <li>@Html.ActionLink("Contact", "Contact", "Home")</li>
+        </ul>
+    </aside>*@

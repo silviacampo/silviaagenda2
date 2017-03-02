@@ -1,0 +1,178 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using CoreMVCAgenda.Infrastructure;
+using CoreMVCAgenda.Infrastructure.Abstract;
+using CoreMVCAgenda.Models;
+using CoreMVCAgenda.Domain.Entities;
+
+// For more information on enabling MVC for empty projects, visit http://go.microsoft.com/fwlink/?LinkID=397860
+
+namespace CoreMVCAgenda.Controllers
+{
+    public class LocationsController : Controller
+    {
+        private AgendaContext context;
+        private ILocationRepository repository;
+
+        public LocationsController(AgendaContext cont, ILocationRepository repo)
+        {
+            context = cont;
+            repository = repo;
+        }
+        //
+        // GET: /Locations/
+        public int pageSize = 5;
+        public ActionResult Index(int page = 1)
+        {
+            ListViewModel<location> viewModel = new ListViewModel<location>
+            {
+                //.Take(pageSize)
+                Items = repository.Locations.Where(l => User.Claims.First().Value == "" || l.user.username == User.Claims.First().Value).OrderBy(l => l.description).Skip((page - 1) * pageSize),
+                PagingInfo = new PagingInfo
+                {
+                    CurrentPage = page,
+                    ItemsPerPage = pageSize,
+                    TotalItems = User.Claims.First().Value == "" ? repository.Locations.Count() : repository.Locations.Where(e => e.user.username == User.Claims.First().Value).Count()
+                },
+                Current = User.Claims.First().Value
+            };
+
+            var test = repository.Locations;
+            var testt2 = test.Count();
+
+            return View(viewModel);
+        }
+
+        //
+        // GET: /Locations/Details/5
+
+        public ActionResult Details(int id = 0)
+        {
+            location location = repository.Locations.Single(l => l.locationId == id);
+            if (location == null)
+            {
+                return NotFound();
+            }
+            return View(location);
+        }
+
+        //
+        // GET: /Locations/Create
+
+        public ActionResult Create()
+        {
+            return View();
+        }
+
+        //
+        // POST: /Locations/Create
+
+        [HttpPost]
+        public ActionResult Create(location location)
+        {
+            if (ModelState.IsValid)
+            {
+                this.repository.SaveLocation(location);
+                return RedirectToAction("Index");
+            }
+
+            return View(location);
+        }
+
+        //
+        // GET: /Locations/Edit/5
+
+        public ActionResult Edit(int id = 0)
+        {
+            location location = repository.Locations.Single(l => l.locationId == id);
+            if (location == null)
+            {
+                return NotFound();
+            }
+            return View(location);
+        }
+
+        //
+        // POST: /Locations/Edit/5
+
+        [HttpPost]
+        public ActionResult Edit(Domain.Entities.location location)
+        {
+            if (ModelState.IsValid)
+            {
+                this.repository.SaveLocation(location);
+                return RedirectToAction("Index");
+            }
+            return View(location);
+        }
+
+        //
+        // GET: /Locations/Delete/5
+
+        public PartialViewResult Delete(int id = 0)
+        {
+            location location = repository.Locations.Single(l => l.locationId == id);
+            if (location == null)
+            {
+                //return HttpNotFound();
+            }
+            return PartialView(location);
+        }
+
+        //
+        // POST: /Locations/Delete/5
+
+        //[HttpPost, ActionName("Delete")]
+        //public ActionResult DeleteConfirmed(int id)
+        //{
+        //    location location = repository.Locations.SingleOrDefault(l => l.id == id);
+        //    repository.DeleteLocation(location);
+        //    return RedirectToAction("Index");
+        //}
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public JsonResult DeleteConfirmed(int id)
+        {
+            location location = repository.Locations.SingleOrDefault(l => l.locationId == id);
+            if (repository.DeleteLocation(location))
+            {
+                return Json(true);
+            }
+            else
+            {
+                return Json(false);
+            }
+
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            // repository.Dispose();
+            base.Dispose(disposing);
+        }
+
+        public JsonResult IsCityCountryAvailable(string address, string city, string country, int user_id, int id = 0)
+        {
+            if (!repository.Locations.Any(l => l.address == address && l.city == city && l.country == country && l.userId == user_id && l.locationId != id))
+            {
+                return Json(true);
+            }
+            else
+            {
+                string msg = String.Format("{0} already exists.", city);
+                return Json(msg);
+            }
+        }
+
+        public JsonResult Get(string term = "")
+        {
+            var selectedLocations = repository.Locations.Where(l => l.description.Contains(term) || l.city.Contains(term) || l.address.Contains(term)).ToList();
+            var selectedValues = selectedLocations.Select(l => new { label = l.label, id = l.locationId });
+            return Json(selectedValues);
+        }
+    }
+}

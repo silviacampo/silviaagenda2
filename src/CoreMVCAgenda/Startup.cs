@@ -4,12 +4,17 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using CoreMVCApp.Models;
+//using CoreMVCApp.Models;
 
 using MySQL.Data.EntityFrameworkCore.Extensions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.FileProviders;
 using System.IO;
+using System;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using CoreMVCAgenda.Infrastructure.Abstract;
+using CoreMVCAgenda.Infrastructure.Concrete;
+using CoreMVCAgenda.Infrastructure;
 
 namespace CoreMVCApp
 {
@@ -40,7 +45,24 @@ namespace CoreMVCApp
             services.AddApplicationInsightsTelemetry(Configuration);            
 
             services.AddDbContext<AgendaContext>(options => options.UseMySQL(Configuration.GetConnectionString("DefaultConnection")));
+
+            services.AddAuthentication(options =>
+            {
+                options.SignInScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+        
+            });
+
+            services.AddTransient<IUserRepository, UserRepository>();
+            services.AddTransient<IEventRepository,EventRepository>();
+            services.AddTransient<ILocationRepository,LocationRepository>();
+            services.AddTransient<ICommentRepository,CommentRepository>();
+            services.AddTransient<IAuthProvider, CustomAuthProvider>();
+
+
             services.AddMvc();
+
+            services.AddAuthorization();
+
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -68,7 +90,7 @@ namespace CoreMVCApp
             app.UseApplicationInsightsExceptionTelemetry();
 
             app.UseStaticFiles();
-            
+
             //to access files outside the root
             //app.UseFileServer(new FileServerOptions()
             //{
@@ -76,8 +98,14 @@ namespace CoreMVCApp
             //    RequestPath = new PathString("/agenda"),
             //    EnableDirectoryBrowsing = true
             //});
-            
-            
+
+            app.UseCookieAuthentication(new CookieAuthenticationOptions
+            {
+                LoginPath = new PathString("/Account/Login"),
+                AutomaticAuthenticate = true,
+                AuthenticationScheme = CookieAuthenticationDefaults.AuthenticationScheme
+            });
+
             app.UseMvc(routes =>
             {
                 routes.MapRoute(

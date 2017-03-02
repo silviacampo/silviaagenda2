@@ -1,0 +1,112 @@
+﻿@model CoreMVCAgenda.Domain.Entities.location
+
+@{
+    ViewBag.Title = "Add a location";
+}
+
+<h2>@ViewBag.Title</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.ValidationSummary(true)
+
+    <fieldset>
+        <legend>Location</legend>
+        @{
+          //  Html.RenderAction("UserHiddenField", new { controller = "Users", username = User.Identity.Name });
+        }
+        <div class="row">
+            <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12">
+                <div class="editor-label">
+                    @Html.LabelFor(model => model.description)
+                </div>
+            </div>
+            <div class="col-lg-10 col-md-9 col-sm-12 col-xs-12">
+                <div class="editor-field">
+                    @Html.EditorFor(model => model.description)
+                    @Html.ValidationMessageFor(model => model.description)
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12">
+                <div class="editor-label">
+                    @Html.LabelFor(model => model.address)
+                </div>
+            </div>
+            <div class="col-lg-10 col-md-9 col-sm-12 col-xs-12">
+                <div class="editor-field">
+                    @Html.EditorFor(model => model.address)
+                    @Html.ValidationMessageFor(model => model.address)
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12">
+                <div class="editor-label">
+                    @Html.LabelFor(model => model.postalcode)
+                </div>
+            </div>
+            <div class="col-lg-10 col-md-9 col-sm-12 col-xs-12">
+                <div class="editor-field">
+                    @Html.EditorFor(model => model.postalcode)
+                    @Html.ValidationMessageFor(model => model.postalcode)
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12">
+                <div class="editor-label">
+                    @Html.LabelFor(model => model.city)
+                </div>
+            </div>
+            <div class="col-lg-10 col-md-9 col-sm-12 col-xs-12">
+                <div class="editor-field">
+                    @Html.EditorFor(model => model.city)
+                    @Html.ValidationMessageFor(model => model.city)
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12">
+                <div class="editor-label">
+                    @Html.LabelFor(model => model.country)
+                </div>
+            </div>
+            <div class="col-lg-10 col-md-9 col-sm-12 col-xs-12">
+                <div class="editor-field">
+                    @Html.EditorFor(model => model.country)
+                    @Html.ValidationMessageFor(model => model.country)
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12">
+                <div class="editor-label">
+                    @Html.LabelFor(model => model.timezone)
+                </div>
+            </div>
+            <div class="col-lg-10 col-md-9 col-sm-12 col-xs-12">
+                <div class="editor-field">
+                    @Html.EditorFor(model => model.timezone)
+                    @Html.ValidationMessageFor(model => model.timezone)
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-2 col-md-3 col-sm-1 col-xs-2">
+                <a asp-controller="Locations" asp-action="Index"> <i class="fa fa-hand-o-left" alt="Back to List"></i></a>
+            </div>
+            <div class="col-lg-10 col-md-9 col-sm-11 col-xs-10">
+                <input type="submit" value="Save" />
+            </div>
+        </div>
+    </fieldset>
+            }
+
+
+
+<script src="~/lib/jquery-unobtrusive/jquery.unobtrusive-ajax.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+
