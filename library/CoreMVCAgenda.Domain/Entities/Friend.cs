@@ -5,13 +5,13 @@ using System.Threading.Tasks;
 
 namespace CoreMVCAgenda.Domain.Entities
 {
-    public partial class friend
-    {
-        public int id { get; set; }
-        public int user1_id { get; set; }
-        public int user2_id { get; set; }
-        public user user { get; set; }
-        public user user1 { get; set; }
+    //public partial class friend
+    //{
+    //    public int id { get; set; }
+    //    public int user1_id { get; set; }
+    //    public int user2_id { get; set; }
+    //    public user user { get; set; }
+    //    public user user1 { get; set; }
 
-    }
+    //}
 }

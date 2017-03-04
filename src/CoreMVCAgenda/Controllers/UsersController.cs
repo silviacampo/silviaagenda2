@@ -201,18 +201,6 @@ namespace CoreMVCAgenda.Controllers
             return PartialView(repository.Users.OrderBy(u => u.username));
         }
 
-        public PartialViewResult UserMenu(string username)
-        {
-            user user = repository.Users.Single(u => u.username == username);
-            return PartialView(user);
-        }
-
-        public PartialViewResult UserHiddenField(string username)
-        {
-            user user = repository.Users.Single(u => u.username == username);
-            return PartialView(user);
-        }
-
         //public RedirectToRouteResult ResetPassword(int id, string returnUrl)
         //{
         //    //todo reset password + send email

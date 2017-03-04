@@ -21,7 +21,7 @@ namespace CoreMVCAgenda.Infrastructure.Concrete
 
         public bool Authenticate(string username, string password, bool rememberme, HttpContext context)
         {
-            bool result = ValidateUser(username, password); 
+            bool result = ValidateUser(username, password, context); 
             if (result)
             {
                 Claim[] claims = new[]
@@ -36,9 +36,15 @@ namespace CoreMVCAgenda.Infrastructure.Concrete
             return result;
         }
 
-        private bool ValidateUser(string username, string password)
+        private bool ValidateUser(string username, string password, HttpContext context)
         {
-            return this.repository.Users.ToList().Exists(m => m.username == username && m.password == password);
+            if (this.repository.Users.ToList().Exists(m => m.username == username && m.password == password)) {
+                context.Session.SetString("userId", this.repository.Users.FirstOrDefault(m => m.username == username && m.password == password).userId.ToString());
+                return true;
+            }
+            else
+            { return false;
+            }
         }
 
         public void Logout(HttpContext context)

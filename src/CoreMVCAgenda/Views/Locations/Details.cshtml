@@ -1,8 +1,7 @@
 ﻿@model CoreMVCAgenda.Domain.Entities.location
 @{
     ViewBag.Title = "Details";
-    // UrlHelper url = new UrlHelper(HttpContext.Current.Request.RequestContext);
-    String listUrl = ""; //url.RouteUrl(new { Controller = "Locations", Action = "Index" });
+    String listUrl = Url.RouteUrl(new { Controller = "Locations", Action = "Index" });
 }
 <h2>@ViewBag.Title</h2>
 

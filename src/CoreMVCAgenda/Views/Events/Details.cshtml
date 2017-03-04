@@ -2,8 +2,7 @@
 @model CoreMVCAgenda.Domain.Entities.aevent
 @{
     ViewBag.Title = Events.DetailsTitle;
-    //UrlHelper url = new UrlHelper(HttpContext.Current.Request.RequestContext);
-    String listUrl = ""; // url.RouteUrl(new { Controller = "Events", Action = "Index" });
+    String listUrl = Url.RouteUrl(new { Controller = "Events", Action = "Index" });
 }
 <h2>@Events.DetailsTitle</h2>
 
@@ -86,7 +85,7 @@
     <div class="row">
         <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12">
             <div class="display-label">
-                @Html.DisplayNameFor(model => model.location_id)
+                @Html.DisplayNameFor(model => model.locationId)
             </div>
         </div>
         <div class="col-lg-10 col-md-9 col-sm-12 col-xs-12">
@@ -135,7 +134,7 @@
 <p>
     <a asp-controller="Events" asp-action="Index"> <i class="fa fa-hand-o-left" alt="Back to List"></i></a>
     |
-    <a asp-controller="Events" asp-action="Edit" asp-route-id="@Model.id"> <i class="fa fa-pencil" alt="Edit"></i></a>
+    <a asp-controller="Events" asp-action="Edit" asp-route-id="@Model.aeventId"> <i class="fa fa-pencil" alt="Edit"></i></a>
     |
-    <a asp-controller="Events" asp-action="Delete" asp-route-id="@Model.id" class="deleteLink"> <i class="fa fa-trash-o" alt="Delete"></i></a>
+    <a asp-controller="Events" asp-action="Delete" asp-route-id="@Model.aeventId" class="deleteLink"> <i class="fa fa-trash-o" alt="Delete"></i></a>
 </p>

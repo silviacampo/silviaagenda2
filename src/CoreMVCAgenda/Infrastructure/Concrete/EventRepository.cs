@@ -23,13 +23,13 @@ namespace CoreMVCAgenda.Infrastructure.Concrete
         }
         public bool SaveEvent(aevent aevent)
         {
-            if (aevent.id == 0)
+            if (aevent.aeventId == 0)
             {
                 context.aevent.Add(aevent);
             }
             else
             {
-                context.aevent.Find(aevent.id).CopyFrom(aevent);
+                context.aevent.Find(aevent.aeventId).CopyFrom(aevent);
             }
             try
             {

@@ -2,9 +2,8 @@
 @model IEnumerable<CoreMVCAgenda.Domain.Entities.aevent>
 @{
     Layout = null;
-    // UrlHelper url = new UrlHelper(HttpContext.Current.Request.RequestContext);
-    String createUrl = ""; // url.RouteUrl(new { Controller = "Events", Action = "Create" });
-    String editUrl = ""; // url.RouteUrl(new { Controller = "Events", Action = "EditDate" });
+    String createUrl = Url.RouteUrl(new { Controller = "Events", Action = "Create" });
+    String editUrl = Url.RouteUrl(new { Controller = "Events", Action = "editUrl" });
 }
 <script>
     function gettoken() {
@@ -31,7 +30,7 @@
             @foreach (var item in Model)
             {
     <text>{</text>
-            <text>id:'</text> @item.id<text>',</text>
+            <text>id:'</text> @item.aeventId<text>',</text>
             <text>title:'</text> @item.title<text>',</text>
             <text>description:'</text> @item.description<text>',</text>
             <text>start:'</text> @item.startTime<text>',</text>

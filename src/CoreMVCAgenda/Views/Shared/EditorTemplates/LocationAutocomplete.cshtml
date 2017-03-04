@@ -1,0 +1,16 @@
+﻿@model int?
+@{
+    String getUrl = Url.RouteUrl(new { Controller = "Locations", Action = "get" });
+}
+<input id="autocomplete">
+@Html.HiddenFor(m => m, new { @class = "locationautocomplete" })
+<script>
+    $("#autocomplete").autocomplete({
+        autoFocus: true,
+        minLength: 2,
+        source: '@getUrl',
+        select: function (event, ui) {
+            $(".locationautocomplete").val(ui.item.id);
+        }
+    });
+</script>

@@ -3,13 +3,15 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using CoreMVCAgenda.Resources;
 using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CoreMVCAgenda.Domain.Entities
 {
 
     public partial class aevent
     {
-        public int id { get; set; }
+        [Column("id")]
+        public int aeventId { get; set; }
 
         [Display(Name = "eventTitle", ResourceType = typeof(Events))]
         [Required(ErrorMessageResourceName = "eventTitleRequiredMsg", ErrorMessageResourceType = typeof(Events))]
@@ -23,12 +25,14 @@ namespace CoreMVCAgenda.Domain.Entities
 
         [Display(Name = "eventUser", ResourceType = typeof(Events))]
         [Range(1, int.MaxValue, ErrorMessageResourceName = "eventUserRange", ErrorMessageResourceType = typeof(Events))]
-        public int user_id { get; set; }
+        public int userId { get; set; }
+        public user user { get; set; }
 
         [Display(Name = "eventLocation", ResourceType = typeof(Events))]
         [UIHint("LocationAutocomplete")]
         [Range(1, int.MaxValue, ErrorMessageResourceName = "eventLocationRange", ErrorMessageResourceType = typeof(Events))]
-        public int location_id { get; set; }
+        public int locationId { get; set; }
+        public location location { get; set; }
 
         [Display(Name = "eventStartTime", ResourceType = typeof(Events))]
         [DataType(DataType.DateTime)]
@@ -49,10 +53,6 @@ namespace CoreMVCAgenda.Domain.Entities
         [RegularExpression(@"(https?://)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*/?", ErrorMessageResourceName = "eventUrlInvalidMsg", ErrorMessageResourceType = typeof(Events))]
         public string url { get; set; }
 
-        public user user { get; set; }
-
-        public location location { get; set; }
-
         [Display(Name = "eventComments", ResourceType = typeof(Events))]
         public List<comment> comments { get; set; }
 
@@ -60,8 +60,8 @@ namespace CoreMVCAgenda.Domain.Entities
         {
             title = aevent.title;
             description = aevent.description;
-            user_id = aevent.user_id;
-            location_id = aevent.location_id;
+            userId = aevent.userId;
+            locationId = aevent.locationId;
             startTime = aevent.startTime;
             endTime = aevent.endTime;
             url = aevent.url;

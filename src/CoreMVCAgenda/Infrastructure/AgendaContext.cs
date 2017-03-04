@@ -17,7 +17,7 @@ namespace CoreMVCAgenda.Infrastructure
         public DbSet<user> user { get; set; }
         public DbSet<location> location { get; set; }
         public DbSet<aevent> aevent { get; set; }
-        public DbSet<friend> friend { get; set; }
+       // public DbSet<friend> friend { get; set; }
         public DbSet<comment> comment { get; set; }
 
         //public override int SaveChanges()

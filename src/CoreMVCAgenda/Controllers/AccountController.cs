@@ -2,6 +2,7 @@
 using CoreMVCAgenda.Infrastructure.Abstract;
 using CoreMVCAgenda.Models;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.DotNet.ProjectModel;
 using System;
@@ -41,7 +42,7 @@ namespace CoreMVCAgenda.Controllers
             if (ModelState.IsValid)
             {
                 if (authProvider.Authenticate(model.UserName, model.Password, model.RememberMe, HttpContext))
-                {
+                {                    
                     if (!String.IsNullOrEmpty(returnUrl))
                     return Redirect(returnUrl);
                     else

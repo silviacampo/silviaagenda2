@@ -44,33 +44,33 @@
             <div class="row">
                 <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12">
                     <div class="editor-label">
-                        @Html.LabelFor(model => model.user_id)
+                        @Html.LabelFor(model => model.userId)
                     </div>
                 </div>
                 <div class="col-lg-10 col-md-9 col-sm-12 col-xs-12">
 
                     <div class="editor-field">
-                        @Html.DropDownListFor(model => model.user_id, (List<SelectListItem>)ViewBag.users)
-                        @Html.ValidationMessageFor(model => model.user_id)
+                        @Html.DropDownListFor(model => model.userId, (List<SelectListItem>)ViewBag.users)
+                        @Html.ValidationMessageFor(model => model.userId)
                     </div>
                 </div>
             </div>
         }
         else
         {
-           // Html.RenderAction("UserHiddenField", new { controller = "Users", username = User.Identity.Name });
+            @Html.HiddenFor(model => model.userId)
         }
 
         <div class="row">
             <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12">
                 <div class="editor-label">
-                    @Html.LabelFor(model => model.location_id)
+                    @Html.LabelFor(model => model.locationId)
                 </div>
             </div>
             <div class="col-lg-5 col-md-5 col-sm-12 col-xs-12">
                 <div class="editor-field">
-                    @Html.EditorFor(model => model.location_id)
-                    @Html.ValidationMessageFor(model => model.location_id)
+                    @Html.EditorFor(model => model.locationId)
+                    @Html.ValidationMessageFor(model => model.locationId)
                 </div>
 
             </div>

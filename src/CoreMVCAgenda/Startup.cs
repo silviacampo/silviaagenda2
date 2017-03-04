@@ -60,6 +60,8 @@ namespace CoreMVCApp
 
 
             services.AddMvc();
+            services.AddDistributedMemoryCache(); // Adds a default in-memory implementation of IDistributedCache
+            services.AddSession();
 
             services.AddAuthorization();
 
@@ -103,8 +105,12 @@ namespace CoreMVCApp
             {
                 LoginPath = new PathString("/Account/Login"),
                 AutomaticAuthenticate = true,
-                AuthenticationScheme = CookieAuthenticationDefaults.AuthenticationScheme
+                AutomaticChallenge = true
             });
+
+            // IMPORTANT: This session call MUST go before UseMvc()
+            app.UseSession();
+
 
             app.UseMvc(routes =>
             {

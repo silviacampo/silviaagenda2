@@ -7,9 +7,13 @@ using System.Linq;
 using System.Threading.Tasks;
 using CoreMVCAgenda.Domain.Entities;
 using CoreMVCAgenda.Models;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.Extensions;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CoreMVCAgenda.Controllers
 {
+    [Authorize]
     public class EventsController : Controller
     {
         private AgendaContext context;
@@ -26,9 +30,11 @@ namespace CoreMVCAgenda.Controllers
         public int pageSize = 5;
         public ViewResult Index(int page = 1)
         {
+            var allEvents = repository.Events.Where(e => User.Claims.First().Value == "" || e.user.username == User.Claims.First().Value).OrderByDescending(e => e.startTime).Skip((page - 1) * pageSize).ToList();
+            var items = allEvents.Take(pageSize);
             ListViewModel<aevent> viewModel = new ListViewModel<aevent>
-            {
-                Items = repository.Events.Where(e => User.Claims.First().Value == "" || e.user.username == User.Claims.First().Value).OrderByDescending(e => e.startTime).Skip((page - 1) * pageSize).Take(pageSize),
+            { 
+                Items = items,
                 PagingInfo = new PagingInfo
                 {
                     CurrentPage = page,
@@ -37,7 +43,7 @@ namespace CoreMVCAgenda.Controllers
                 },
                 Current = User.Claims.First().Value
             };
-            return View(viewModel);
+           return View(viewModel);
         }
 
         public ViewResult Calendar(string id = "")
@@ -51,11 +57,14 @@ namespace CoreMVCAgenda.Controllers
 
         public ActionResult Details(int id = 0)
         {
-            aevent aevent = this.repository.Events.SingleOrDefault(a => a.id == id);
+            aevent aevent = this.repository.Events.SingleOrDefault(a => a.aeventId == id);
             if (aevent == null)
             {
                 return NotFound();
             }
+            var test = HttpContext.Request.Path;
+            var test1 = HttpContext.Request.Scheme;
+            //UrlHelper url = new UrlHelper(HttpContext.Current.Request.RequestContext);
             return View(aevent);
         }
 
@@ -72,7 +81,14 @@ namespace CoreMVCAgenda.Controllers
                 strStartTime = strStartTime.Replace('!', ':');
                 startTimeObj = DateTime.Parse(strStartTime);
             }
-            return View(new aevent { startTime = startTimeObj, user_id = 0 });
+            string useridSession = HttpContext.Session.GetString("userId");
+            if (string.IsNullOrEmpty(useridSession))
+            {
+                int userId = Int32.Parse(useridSession);
+                return View(new aevent { startTime = startTimeObj, userId = userId });
+
+            }
+            return View(new aevent { startTime = startTimeObj, userId = 0 });
         }
 
         //
@@ -103,13 +119,15 @@ namespace CoreMVCAgenda.Controllers
 
         public ActionResult Edit(int id = 0)
         {
-            aevent aevent = this.repository.Events.SingleOrDefault(a => a.id == id);
+            aevent aevent = this.repository.Events.SingleOrDefault(a => a.aeventId == id);
+            
             //List<SelectListItem> users = getUsers();
             //ViewBag.users = users;
             if (aevent == null)
             {
                 return NotFound();
             }
+            aevent.userId = Int32.Parse(HttpContext.Session.GetString("userId"));
             return View(aevent);
         }
 
@@ -137,7 +155,7 @@ namespace CoreMVCAgenda.Controllers
         [ValidateAntiForgeryToken]
         public JsonResult EditDate(int id, string strStartTime, string strEndTime)
         {
-            aevent aevent = this.repository.Events.SingleOrDefault(a => a.id == id);
+            aevent aevent = this.repository.Events.SingleOrDefault(a => a.aeventId == id);
             if (aevent == null)
             {
                 return Json(false);
@@ -172,7 +190,7 @@ namespace CoreMVCAgenda.Controllers
 
         public ActionResult Delete(int id = 0)
         {
-            aevent aevent = this.repository.Events.SingleOrDefault(a => a.id == id);
+            aevent aevent = this.repository.Events.SingleOrDefault(a => a.aeventId == id);
             if (aevent == null)
             {
                 return NotFound();
@@ -203,7 +221,7 @@ namespace CoreMVCAgenda.Controllers
         [ValidateAntiForgeryToken]
         public JsonResult DeleteConfirmed(int id)
         {
-            aevent aevent = repository.Events.SingleOrDefault(l => l.id == id);
+            aevent aevent = repository.Events.SingleOrDefault(l => l.aeventId == id);
             if (repository.DeleteEvent(aevent))
             {
                 return Json(true);
@@ -234,7 +252,7 @@ namespace CoreMVCAgenda.Controllers
             {
                 return Json("Please enter a valid date");
             }
-            else if (!repository.Events.Any(u => u.user_id == userid && u.startTime == parsedDate))
+            else if (!repository.Events.Any(u => u.userId == userid && u.startTime == parsedDate))
             {
                 return Json(true);
             }

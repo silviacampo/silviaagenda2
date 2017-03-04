@@ -7,11 +7,14 @@ using CoreMVCAgenda.Infrastructure;
 using CoreMVCAgenda.Infrastructure.Abstract;
 using CoreMVCAgenda.Models;
 using CoreMVCAgenda.Domain.Entities;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Authorization;
 
 // For more information on enabling MVC for empty projects, visit http://go.microsoft.com/fwlink/?LinkID=397860
 
 namespace CoreMVCAgenda.Controllers
 {
+    [Authorize]
     public class LocationsController : Controller
     {
         private AgendaContext context;
@@ -27,10 +30,11 @@ namespace CoreMVCAgenda.Controllers
         public int pageSize = 5;
         public ActionResult Index(int page = 1)
         {
+            var allLocations = repository.Locations.Where(l => User.Claims.First().Value == "" || l.user.username == User.Claims.First().Value).OrderBy(l => l.description).Skip((page - 1) * pageSize).ToList();
+            var items = allLocations.Take(pageSize);
             ListViewModel<location> viewModel = new ListViewModel<location>
             {
-                //.Take(pageSize)
-                Items = repository.Locations.Where(l => User.Claims.First().Value == "" || l.user.username == User.Claims.First().Value).OrderBy(l => l.description).Skip((page - 1) * pageSize),
+                Items = items,
                 PagingInfo = new PagingInfo
                 {
                     CurrentPage = page,
@@ -39,9 +43,6 @@ namespace CoreMVCAgenda.Controllers
                 },
                 Current = User.Claims.First().Value
             };
-
-            var test = repository.Locations;
-            var testt2 = test.Count();
 
             return View(viewModel);
         }
@@ -64,7 +65,9 @@ namespace CoreMVCAgenda.Controllers
 
         public ActionResult Create()
         {
-            return View();
+            location l = new location();
+            l.userId = Int32.Parse(HttpContext.Session.GetString("userId"));
+            return View(l);
         }
 
         //
@@ -92,6 +95,7 @@ namespace CoreMVCAgenda.Controllers
             {
                 return NotFound();
             }
+            location.userId = Int32.Parse(HttpContext.Session.GetString("userId"));
             return View(location);
         }
 
@@ -170,7 +174,8 @@ namespace CoreMVCAgenda.Controllers
 
         public JsonResult Get(string term = "")
         {
-            var selectedLocations = repository.Locations.Where(l => l.description.Contains(term) || l.city.Contains(term) || l.address.Contains(term)).ToList();
+            var allLocations = repository.Locations.ToList();
+            var selectedLocations = allLocations.Where(l => l.description.Contains(term) || l.city.Contains(term) || l.address.Contains(term)).ToList();
             var selectedValues = selectedLocations.Select(l => new { label = l.label, id = l.locationId });
             return Json(selectedValues);
         }

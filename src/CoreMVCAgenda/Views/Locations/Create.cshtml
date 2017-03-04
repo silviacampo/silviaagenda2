@@ -12,10 +12,8 @@
 
     <fieldset>
         <legend>Location</legend>
-        @{
-          //  Html.RenderAction("UserHiddenField", new { controller = "Users", username = User.Identity.Name });
-        }
-        <div class="row">
+        @Html.HiddenFor(model => model.userId) 
+         <div class="row">
             <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12">
                 <div class="editor-label">
                     @Html.LabelFor(model => model.description)
