@@ -1,0 +1,33 @@
+﻿using CoreMVCAgenda.Domain.Entities;
+using CoreMVCAgenda.Infrastructure;
+using CoreMVCAgenda.Infrastructure.Abstract;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace CoreMVCAgenda.ViewComponents
+{
+    public class Calendar : ViewComponent
+    {
+        private AgendaContext context;
+        private IEventRepository repository;
+
+        public Calendar(AgendaContext cont, IEventRepository repo)
+        {
+            context = cont;
+            repository = repo;
+        }
+
+        public async Task<IViewComponentResult> InvokeAsync()
+        {
+            int id = Int32.Parse(HttpContext.Session.GetString("userId"));
+            List<aevent> events = await repository.Events.Where(e => e.userId == 0 || e.userId == id).OrderBy(e => e.startTime).ToListAsync();
+            return View(events);
+        }
+
+    }
+}

@@ -74,7 +74,7 @@ namespace CoreMVCAgenda.Controllers
         public ActionResult Create(string strStartTime)
         {
             //List<SelectListItem> users = getUsers();
-            //ViewBag.users = users;
+            //ViewData["users"] = users;
             DateTime startTimeObj = DateTime.Now;
             if (strStartTime != null && strStartTime.Length > 0)
             {
@@ -108,7 +108,7 @@ namespace CoreMVCAgenda.Controllers
 
             }
             //List<SelectListItem> users = getUsers();
-            //ViewBag.users = users;
+            //ViewData["users"] = users;
             return View(aevent);
         }
 
@@ -120,9 +120,9 @@ namespace CoreMVCAgenda.Controllers
         public ActionResult Edit(int id = 0)
         {
             aevent aevent = this.repository.Events.SingleOrDefault(a => a.aeventId == id);
-            
+
             //List<SelectListItem> users = getUsers();
-            //ViewBag.users = users;
+            //ViewData["users"] = users;
             if (aevent == null)
             {
                 return NotFound();
@@ -147,7 +147,7 @@ namespace CoreMVCAgenda.Controllers
                 }
             }
             //List<SelectListItem> users = getUsers();
-            //ViewBag.users = users;
+            //ViewData["users"] = users;
             return View(aevent);
         }
 

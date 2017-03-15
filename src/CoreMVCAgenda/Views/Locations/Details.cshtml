@@ -1,9 +1,9 @@
 ﻿@model CoreMVCAgenda.Domain.Entities.location
 @{
-    ViewBag.Title = "Details";
+    ViewData["Title"] = "Details";
     String listUrl = Url.RouteUrl(new { Controller = "Locations", Action = "Index" });
 }
-<h2>@ViewBag.Title</h2>
+<h2>@ViewData["Title"]</h2>
 
 <script>
     function gettoken() {

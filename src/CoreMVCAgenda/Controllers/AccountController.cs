@@ -59,7 +59,6 @@ namespace CoreMVCAgenda.Controllers
             {
                 return View(model);
             }
-            return View(model);
         }
 
         //

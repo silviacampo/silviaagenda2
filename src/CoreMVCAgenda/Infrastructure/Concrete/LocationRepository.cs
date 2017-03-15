@@ -43,7 +43,7 @@ namespace CoreMVCAgenda.Infrastructure.Concrete
                 context.SaveChanges();
                 return true;
             }
-            catch (Exception e)
+            catch
             {
                 return false;
             }

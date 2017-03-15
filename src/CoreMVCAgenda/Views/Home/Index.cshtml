@@ -1,13 +1,13 @@
-﻿@{
+﻿@using CoreMVCAgenda.ViewComponents
+@{
     ViewData["Title"] = "";
 }
 <div class="row">
     <div class="col-lg-10 col-md-10 col-sm-12 col-xs-12">
         <section id="calendarSection">
             @if (User.Identity.IsAuthenticated)
-            {
-
-               // Html.RenderAction("Calendar", new { controller = "Events", id = User.Claims.First().Value });
+           {
+                @await Component.InvokeAsync(nameof(Calendar), new {})
 
                 if (User.Claims.First().Value == "admin")
                 {
@@ -63,6 +63,6 @@
             }
         </section>
     </div>
-
+</div>
 
 

@@ -1,7 +1,7 @@
 ﻿@using CoreMVCAgenda.Resources;
 @model CoreMVCAgenda.Models.ListViewModel<CoreMVCAgenda.Domain.Entities.location>
 @{
-    ViewBag.Title = "Locations";
+    ViewData["Title"] = "Locations";
 }
 <style>
     .bootbox-body .tdWLinks {
@@ -95,13 +95,8 @@ else
         }
     </ul>
 
-
-    <div class="pager">Pages: 
-@*@foreach (var page in Model.PagingInfo.TotalPages)
-    {
-
-
-    }
-            @Html.PageLinks(Model.PagingInfo, x => Url.Action("Index", new { page = x }))*@
-    </div>
+    <pager total-pages="@Model.PagingInfo.TotalPages" current-page="@Model.PagingInfo.CurrentPage" page-url='@Url.Action("Index", new { page = -1 })'></pager>
+    @*<div class="pager">
+    @Html.PageLinks(Model.PagingInfo, x => Url.Action("Index", new { page = x }))
+    </div>*@
 }

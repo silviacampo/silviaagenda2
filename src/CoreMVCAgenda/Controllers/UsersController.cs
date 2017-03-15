@@ -197,7 +197,7 @@ namespace CoreMVCAgenda.Controllers
 
         public PartialViewResult Menu(int? user_id = null)
         {
-            ViewBag.SelectedUser = user_id;
+            ViewData["SelectedUser"] = user_id;
             return PartialView(repository.Users.OrderBy(u => u.username));
         }
 

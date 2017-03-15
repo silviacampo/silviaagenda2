@@ -4509,10 +4509,6 @@
         "dependencies": {
           "CoreMVCAgenda.Resources": "1.0.0",
           "Microsoft.AspNetCore.Mvc.ViewFeatures": "1.0.1",
-          "Microsoft.EntityFrameworkCore": "1.1.0",
-          "Microsoft.EntityFrameworkCore.Design": "1.1.0",
-          "MySql.Data.Core": "7.0.4-IR-191",
-          "MySql.Data.EntityFrameworkCore": "7.0.4-IR-191",
           "NETStandard.Library": "1.6.0"
         },
         "compile": {

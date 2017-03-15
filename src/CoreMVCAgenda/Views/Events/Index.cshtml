@@ -2,7 +2,7 @@
 @using CoreMVCAgenda.Resources;
 @model CoreMVCAgenda.Models.ListViewModel<CoreMVCAgenda.Domain.Entities.aevent>
 @{
-    ViewBag.Title = Events.ListTitle;
+    ViewData["Title"] = Events.ListTitle;
     String createUrl = Url.RouteUrl(new { Controller = "Events", Action = "Create" });
 }
 

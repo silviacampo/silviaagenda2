@@ -240,8 +240,6 @@ D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Controllers\HelloWorldController
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Controllers\HomeController.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Controllers\LocationsController.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Controllers\UsersController.cs
-D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\HTMLHelpers\FontAwesomeHelper.cs
-D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\HTMLHelpers\PagingHelper.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Infrastructure\AgendaContext.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Infrastructure\Abstract\IAuthProvider.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Infrastructure\Abstract\ICommentRepository.cs
@@ -256,3 +254,6 @@ D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Infrastructure\Concrete\UserRepo
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Models\AccountModels.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Models\ListViewModel.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Models\Model.cs
+D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\TagHelpers\FontAwesomeHelper.cs
+D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\TagHelpers\PagerHelper.cs
+D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\ViewComponents\CalendarViewComponent.cs

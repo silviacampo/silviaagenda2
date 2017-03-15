@@ -2,7 +2,7 @@
 @model CoreMVCAgenda.Domain.Entities.aevent
 
 @{
-    ViewBag.Title = Events.AddTitle;
+    ViewData["Title"] = Events.AddTitle;
 }
 
 <h2>@Events.AddTitle</h2>
@@ -50,7 +50,7 @@
                 <div class="col-lg-10 col-md-9 col-sm-12 col-xs-12">
 
                     <div class="editor-field">
-                        @Html.DropDownListFor(model => model.userId, (List<SelectListItem>)ViewBag.users)
+                        @Html.DropDownListFor(model => model.userId, (List<SelectListItem>)ViewData["users"])
                         @Html.ValidationMessageFor(model => model.userId)
                     </div>
                 </div>

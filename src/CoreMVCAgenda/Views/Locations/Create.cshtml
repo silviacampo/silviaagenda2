@@ -1,10 +1,10 @@
 ﻿@model CoreMVCAgenda.Domain.Entities.location
 
 @{
-    ViewBag.Title = "Add a location";
+    ViewData["Title"] = "Add a location";
 }
 
-<h2>@ViewBag.Title</h2>
+<h2>@ViewData["Title"]</h2>
 
 @using (Html.BeginForm())
 {
