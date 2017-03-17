@@ -10,15 +10,15 @@ namespace CoreMVCAgenda.Domain.Entities
     public class comment
     {
         [Column("id")]
-        public int commentId { get; set; }
+        public int ID { get; set; }
 
         [DataType(DataType.MultilineText)]
         public string description { get; set; }
 
-        public int eventId { get; set; }
+        public int eventID { get; set; }
         public aevent aevent { get; set; }
 
-        public int userId { get; set; }
+        public int userID { get; set; }
         public user user { get; set; }
     }
 }

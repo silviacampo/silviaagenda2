@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace CoreMVCAgenda.HTMLHelpers
+namespace CoreMVCAgenda.TagHelpers
 {
     public static class LinkExtensions
     {

@@ -9,7 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace CoreMVCAgenda.HTMLHelpers
+namespace CoreMVCAgenda.TagHelpers
 {
     public class PagerTagHelper: TagHelper
     {
@@ -19,22 +19,24 @@ namespace CoreMVCAgenda.HTMLHelpers
 
         public override void Process(TagHelperContext context, TagHelperOutput output)
         {
-           HtmlContentBuilder links = new HtmlContentBuilder();
-            links.Append("Pages: ");
+           string links = string.Empty;
+            links += "Pages: ";
             for (int i = 1; i <= TotalPages; i++)
             {
-                TagBuilder tag = new TagBuilder("a");
-                tag.MergeAttribute("href", PageUrl.Replace("-1", i.ToString()));
-                //tag.InnerHtml = i.ToString();
+                string classAttribute = string.Empty;
                 if (i == CurrentPage)
-                    tag.AddCssClass("selected");
-                links.Append(tag.ToString() + " | ");
+                        classAttribute = "class=\"selected\"";
+
+                string hrefAttribute = "href=\"" + PageUrl.Replace("-1", i.ToString()) + "\"";
+
+                string tag = $@"<a {classAttribute} {hrefAttribute}>{i}</a>";
+                links += tag + " | ";
             }
             char[] charsToTrim = { '|', ' ' };
 
             output.TagName = "div";
             output.Attributes.SetAttribute("class", "pager");
-            output.Content.SetHtmlContent(links.ToString().TrimEnd(charsToTrim));            
+            output.Content.SetHtmlContent(links.TrimEnd(charsToTrim));            
         }
     }
 }

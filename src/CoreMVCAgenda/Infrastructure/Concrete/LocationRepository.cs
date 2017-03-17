@@ -24,13 +24,13 @@ namespace CoreMVCAgenda.Infrastructure.Concrete
 
         public void SaveLocation(location location)
         {
-            if (location.locationId == 0)
+            if (location.ID == 0)
             {
                 context.location.Add(location);
             }
             else
             {
-                context.location.Find(location.locationId).CopyFrom(location);
+                context.location.Find(location.ID).CopyFrom(location);
             }
             context.SaveChanges();
         }

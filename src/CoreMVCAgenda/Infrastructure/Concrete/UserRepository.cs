@@ -24,13 +24,13 @@ namespace CoreMVCAgenda.Infrastructure.Concrete
 
         public void SaveUser(user user)
         {
-            if (user.userId == 0)
+            if (user.ID == 0)
             {
                 context.user.Add(user);
             }
             else
             {
-                context.user.Find(user.userId).CopyFrom(user);
+                context.user.Find(user.ID).CopyFrom(user);
             }
             context.SaveChanges();
         }
@@ -48,7 +48,7 @@ namespace CoreMVCAgenda.Infrastructure.Concrete
 
         public user FindUser(int user_id)
         {
-            return context.user.Single(u => u.userId == user_id);
+            return context.user.Single(u => u.ID == user_id);
         }
 
         public IEnumerable<user> ListUsers(int pageSize, int pageIndex)

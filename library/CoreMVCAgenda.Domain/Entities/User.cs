@@ -13,12 +13,12 @@ namespace CoreMVCAgenda.Domain.Entities
     {
         [HiddenInput(DisplayValue = false)]
         [Column("id")]
-        public int userId { get; set; }
+        public int ID { get; set; }
 
         [Display(Name = "userName", ResourceType = typeof(Users))]
         [Required(ErrorMessageResourceName = "userNameRequiredMsg", ErrorMessageResourceType = typeof(Users))]
         [StringLength(20, ErrorMessageResourceName = "userNameMaxLengthMsg", ErrorMessageResourceType = typeof(Users))]
-        [Remote("IsUsernameAvailable", "Users", AdditionalFields = "id")]
+        [Remote("IsUsernameAvailable", "Users", AdditionalFields = "ID")]
         public string username { get; set; }
 
         [Display(Name = "userPassword", ResourceType = typeof(Users))]
@@ -31,7 +31,7 @@ namespace CoreMVCAgenda.Domain.Entities
         [Required(ErrorMessageResourceName = "userEmailRequiredMsg", ErrorMessageResourceType = typeof(Users))]
         [RegularExpression("^[a-zA-Z0-9_\\.-]+@([a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,6}$", ErrorMessageResourceName = "userEmailRegExMsg", ErrorMessageResourceType = typeof(Users))]
         [StringLength(100, ErrorMessageResourceName = "userEmailMaxLengthMsg", ErrorMessageResourceType = typeof(Users))]
-        [Remote("IsEmailAvailable", "Users", AdditionalFields = "id")]
+        [Remote("IsEmailAvailable", "Users", AdditionalFields = "ID")]
         public string email { get; set; }
 
 

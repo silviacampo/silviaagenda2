@@ -11,7 +11,7 @@ namespace CoreMVCAgenda.Domain.Entities
     public partial class aevent
     {
         [Column("id")]
-        public int aeventId { get; set; }
+        public int ID { get; set; }
 
         [Display(Name = "eventTitle", ResourceType = typeof(Events))]
         [Required(ErrorMessageResourceName = "eventTitleRequiredMsg", ErrorMessageResourceType = typeof(Events))]
@@ -25,13 +25,13 @@ namespace CoreMVCAgenda.Domain.Entities
 
         [Display(Name = "eventUser", ResourceType = typeof(Events))]
         [Range(1, int.MaxValue, ErrorMessageResourceName = "eventUserRange", ErrorMessageResourceType = typeof(Events))]
-        public int userId { get; set; }
+        public int userID { get; set; }
         public user user { get; set; }
 
         [Display(Name = "eventLocation", ResourceType = typeof(Events))]
         [UIHint("LocationAutocomplete")]
         [Range(1, int.MaxValue, ErrorMessageResourceName = "eventLocationRange", ErrorMessageResourceType = typeof(Events))]
-        public int locationId { get; set; }
+        public int locationID { get; set; }
         public location location { get; set; }
 
         [Display(Name = "eventStartTime", ResourceType = typeof(Events))]
@@ -60,8 +60,8 @@ namespace CoreMVCAgenda.Domain.Entities
         {
             title = aevent.title;
             description = aevent.description;
-            userId = aevent.userId;
-            locationId = aevent.locationId;
+            userID = aevent.userID;
+            locationID = aevent.locationID;
             startTime = aevent.startTime;
             endTime = aevent.endTime;
             url = aevent.url;

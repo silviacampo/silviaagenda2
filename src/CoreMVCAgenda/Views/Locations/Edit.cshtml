@@ -1,6 +1,4 @@
 ﻿@model CoreMVCAgenda.Domain.Entities.location
-@addTagHelper ”*, Microsoft.AspNet.Mvc.TagHelpers”
-
 
 @{
     ViewData["Title"] = "Edit";
@@ -15,9 +13,9 @@
     <fieldset>
         <legend>Location</legend>
 
-        @Html.HiddenFor(model => model.locationId)
+        @Html.HiddenFor(model => model.ID)
         @{
-            @Html.HiddenFor(model => model.userId)
+            @Html.HiddenFor(model => model.userID)
         }
         <div class="row">
             <div class="col-lg-2 col-md-3 col-sm-12 col-xs-12">

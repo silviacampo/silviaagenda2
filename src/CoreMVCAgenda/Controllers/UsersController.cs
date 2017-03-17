@@ -127,7 +127,7 @@ namespace CoreMVCAgenda.Controllers
 
         public ActionResult Delete(int id = 0)
         {
-            user user = this.repository.Users.Single(u => u.userId == id);
+            user user = this.repository.Users.Single(u => u.ID == id);
             if (user == null)
             {
                 return NotFound();
@@ -141,7 +141,7 @@ namespace CoreMVCAgenda.Controllers
         [HttpPost, ActionName("Delete")]
         public ActionResult DeleteConfirmed(int id)
         {
-            user user = repository.Users.FirstOrDefault(u => u.userId == id);
+            user user = repository.Users.FirstOrDefault(u => u.ID == id);
             if (user != null)
             {
                 repository.DeleteUser(user);

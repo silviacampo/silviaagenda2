@@ -11,7 +11,7 @@ namespace CoreMVCAgenda.Domain.Entities
     public partial class location
     {
         [Column("id")]
-        public int locationId { get; set; }
+        public int ID { get; set; }
 
         [Display(Name = "locationDescription", ResourceType = typeof(Locations))]
         [Required(ErrorMessageResourceName = "locationDescriptionRequiredMsg", ErrorMessageResourceType = typeof(Locations))]
@@ -44,7 +44,7 @@ namespace CoreMVCAgenda.Domain.Entities
 
         public List<aevent> aevents { get; set; }
 
-        public int userId { get; set; }
+        public int userID { get; set; }
 
         public user user { get; set; }
 

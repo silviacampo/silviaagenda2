@@ -80,11 +80,11 @@ else
                         </h4>
                     </div>
                     <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 tdWLinks">
-                        <a asp-controller="Events" asp-action="Details" asp-route-id="@item.aeventId"> <i class="fa fa-search" alt="@Events.detailsLink"></i></a>
+                        <a asp-controller="Events" asp-action="Details" asp-route-id="@item.ID"> <i class="fa fa-search" alt="@Events.detailsLink"></i></a>
                         |
-                        <a asp-controller="Events" asp-action="Edit" asp-route-id="@item.aeventId"> <i class="fa fa-pencil" alt="@Events.editLink"></i></a>
+                        <a asp-controller="Events" asp-action="Edit" asp-route-id="@item.ID"> <i class="fa fa-pencil" alt="@Events.editLink"></i></a>
                         |
-                        <a asp-controller="Events" asp-action="Delete" asp-route-id="@item.aeventId" class="deleteLink"> <i class="fa fa-trash-o" alt="@Events.deleteLink"></i></a>
+                        <a asp-controller="Events" asp-action="Delete" asp-route-id="@item.ID" class="deleteLink"> <i class="fa fa-trash-o" alt="@Events.deleteLink"></i></a>
                     </div>
                 </div>
                 <div class="row">

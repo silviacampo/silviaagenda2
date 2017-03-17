@@ -30,8 +30,8 @@ namespace CoreMVCAgenda.Controllers
         public int pageSize = 5;
         public ActionResult Index(int page = 1)
         {
-            var allLocations = repository.Locations.Where(l => User.Claims.First().Value == "" || l.user.username == User.Claims.First().Value).OrderBy(l => l.description).Skip((page - 1) * pageSize).ToList();
-            var items = allLocations.Take(pageSize);
+            var allLocations = repository.Locations.Where(l => User.Claims.First().Value == "" || l.user.username == User.Claims.First().Value).OrderBy(l => l.description).ToList();
+            var items = allLocations.Skip((page - 1) * pageSize).Take(pageSize).ToList();
             ListViewModel<location> viewModel = new ListViewModel<location>
             {
                 Items = items,
@@ -52,7 +52,7 @@ namespace CoreMVCAgenda.Controllers
 
         public ActionResult Details(int id = 0)
         {
-            location location = repository.Locations.Single(l => l.locationId == id);
+            location location = repository.Locations.Single(l => l.ID == id);
             if (location == null)
             {
                 return NotFound();
@@ -66,7 +66,7 @@ namespace CoreMVCAgenda.Controllers
         public ActionResult Create()
         {
             location l = new location();
-            l.userId = Int32.Parse(HttpContext.Session.GetString("userId"));
+            l.userID = Int32.Parse(HttpContext.Session.GetString("userId"));
             return View(l);
         }
 
@@ -90,12 +90,12 @@ namespace CoreMVCAgenda.Controllers
 
         public ActionResult Edit(int id = 0)
         {
-            location location = repository.Locations.Single(l => l.locationId == id);
+            location location = repository.Locations.Single(l => l.ID == id);
             if (location == null)
             {
                 return NotFound();
             }
-            location.userId = Int32.Parse(HttpContext.Session.GetString("userId"));
+            location.userID = Int32.Parse(HttpContext.Session.GetString("userId"));
             return View(location);
         }
 
@@ -118,7 +118,7 @@ namespace CoreMVCAgenda.Controllers
 
         public PartialViewResult Delete(int id = 0)
         {
-            location location = repository.Locations.Single(l => l.locationId == id);
+            location location = repository.Locations.Single(l => l.ID == id);
             if (location == null)
             {
                 //return HttpNotFound();
@@ -141,7 +141,7 @@ namespace CoreMVCAgenda.Controllers
         [ValidateAntiForgeryToken]
         public JsonResult DeleteConfirmed(int id)
         {
-            location location = repository.Locations.SingleOrDefault(l => l.locationId == id);
+            location location = repository.Locations.SingleOrDefault(l => l.ID == id);
             if (repository.DeleteLocation(location))
             {
                 return Json(true);
@@ -161,7 +161,7 @@ namespace CoreMVCAgenda.Controllers
 
         public JsonResult IsCityCountryAvailable(string address, string city, string country, int user_id, int id = 0)
         {
-            if (!repository.Locations.Any(l => l.address == address && l.city == city && l.country == country && l.userId == user_id && l.locationId != id))
+            if (!repository.Locations.Any(l => l.address == address && l.city == city && l.country == country && l.userID == user_id && l.ID != id))
             {
                 return Json(true);
             }
@@ -176,7 +176,7 @@ namespace CoreMVCAgenda.Controllers
         {
             var allLocations = repository.Locations.ToList();
             var selectedLocations = allLocations.Where(l => l.description.Contains(term) || l.city.Contains(term) || l.address.Contains(term)).ToList();
-            var selectedValues = selectedLocations.Select(l => new { label = l.label, id = l.locationId });
+            var selectedValues = selectedLocations.Select(l => new { label = l.label, id = l.ID });
             return Json(selectedValues);
         }
     }

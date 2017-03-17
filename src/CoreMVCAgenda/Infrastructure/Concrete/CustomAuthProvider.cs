@@ -39,7 +39,7 @@ namespace CoreMVCAgenda.Infrastructure.Concrete
         private bool ValidateUser(string username, string password, HttpContext context)
         {
             if (this.repository.Users.ToList().Exists(m => m.username == username && m.password == password)) {
-                context.Session.SetString("userId", this.repository.Users.FirstOrDefault(m => m.username == username && m.password == password).userId.ToString());
+                context.Session.SetString("userId", this.repository.Users.FirstOrDefault(m => m.username == username && m.password == password).ID.ToString());
                 return true;
             }
             else
