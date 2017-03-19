@@ -3,7 +3,8 @@
 @{
     Layout = null;
     String createUrl = Url.RouteUrl(new { Controller = "Events", Action = "Create" });
-    String editUrl = Url.RouteUrl(new { Controller = "Events", Action = "editUrl" });
+    String editUrl = Url.RouteUrl(new { Controller = "Events", Action = "EditDate" });
+    String detailsUrl = Url.RouteUrl(new { Controller = "Events", Action = "Details" });
 }
 <script>
     function gettoken() {
@@ -40,14 +41,14 @@
      <text>},</text>
             }
 			],
-            eventClick: function(calEvent, jsEvent, view) {
-        if (calEvent.eventUrl) {
-            window.open(calEvent.eventUrl,'_blank');
-            return false;
-        }
+    eventClick: function (calEvent, jsEvent, view) {
+                var url = '@detailsUrl' + '/' + calEvent.id;
+                window.open(url,'_blank');
+                return false;
+
     },
     dayClick: function(date, allDay, jsEvent, view) {
-       var url = '@createUrl' + '/' + date.format().replace(new RegExp(':', 'g'),'!');
+       var url = '@createUrl' + '?start=' + date.format().replace(new RegExp(':', 'g'),'!');
             window.open( url ,'_blank');
             return false;
     },

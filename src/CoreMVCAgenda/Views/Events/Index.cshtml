@@ -108,8 +108,8 @@ else
 
         }
     </ul>
-
-    <div class="pager">
-        @*@Html.PageLinks(Model.PagingInfo, x => Url.Action("Index", new { page = x }))*@
-    </div>
+    <pager total-pages="@Model.PagingInfo.TotalPages" current-page="@Model.PagingInfo.CurrentPage" page-url='@Url.Action("Index", new { page = -1 })'></pager>
+    @*<div class="pager">
+    @Html.PageLinks(Model.PagingInfo, x => Url.Action("Index", new { page = x }))
+    </div>*@
 }

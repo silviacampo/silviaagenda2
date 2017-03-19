@@ -30,8 +30,8 @@ namespace CoreMVCAgenda.Controllers
         public int pageSize = 5;
         public ViewResult Index(int page = 1)
         {
-            var allEvents = repository.Events.Where(e => User.Claims.First().Value == "" || e.user.username == User.Claims.First().Value).OrderByDescending(e => e.startTime).Skip((page - 1) * pageSize).ToList();
-            var items = allEvents.Take(pageSize);
+            var allEvents = repository.Events.Where(e => User.Claims.First().Value == "" || e.user.username == User.Claims.First().Value).OrderByDescending(e => e.startTime).ToList();
+            var items = allEvents.Skip((page - 1) * pageSize).Take(pageSize).ToList();
             ListViewModel<aevent> viewModel = new ListViewModel<aevent>
             { 
                 Items = items,
@@ -71,15 +71,15 @@ namespace CoreMVCAgenda.Controllers
         //
         // GET: /Events/Create
 
-        public ActionResult Create(string strStartTime)
+        public ActionResult Create(string start)
         {
             //List<SelectListItem> users = getUsers();
             //ViewData["users"] = users;
             DateTime startTimeObj = DateTime.Now;
-            if (strStartTime != null && strStartTime.Length > 0)
+            if (start != null && start.Length > 0)
             {
-                strStartTime = strStartTime.Replace('!', ':');
-                startTimeObj = DateTime.Parse(strStartTime);
+                start = start.Replace('!', ':');
+                startTimeObj = DateTime.Parse(start);
             }
             string useridSession = HttpContext.Session.GetString("userId");
             if (!string.IsNullOrEmpty(useridSession))
