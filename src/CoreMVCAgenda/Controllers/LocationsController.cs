@@ -174,8 +174,9 @@ namespace CoreMVCAgenda.Controllers
 
         public JsonResult Get(string term = "")
         {
+            term = term.ToLower();
             var allLocations = repository.Locations.ToList();
-            var selectedLocations = allLocations.Where(l => l.description.Contains(term) || l.city.Contains(term) || l.address.Contains(term)).ToList();
+            var selectedLocations = allLocations.Where(l => l.description.ToLower().Contains(term) || l.city.ToLower().Contains(term) || (!string.IsNullOrEmpty(l.address) && l.address.ToLower().Contains(term))).ToList();
             var selectedValues = selectedLocations.Select(l => new { label = l.label, id = l.ID });
             return Json(selectedValues);
         }

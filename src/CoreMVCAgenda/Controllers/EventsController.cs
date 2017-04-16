@@ -81,14 +81,8 @@ namespace CoreMVCAgenda.Controllers
                 start = start.Replace('!', ':');
                 startTimeObj = DateTime.Parse(start);
             }
-            string useridSession = HttpContext.Session.GetString("userId");
-            if (!string.IsNullOrEmpty(useridSession))
-            {
-                int userId = Int32.Parse(useridSession);
-                return View(new aevent { startTime = startTimeObj, userID = userId });
-
-            }
-            return View(new aevent { startTime = startTimeObj, userID = 0 });
+            int userId = Int32.Parse(HttpContext.Session.GetString("userId"));
+            return View(new aevent { startTime = startTimeObj, userID = userId });
         }
 
         //

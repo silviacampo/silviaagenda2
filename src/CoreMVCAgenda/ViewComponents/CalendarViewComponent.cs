@@ -24,9 +24,8 @@ namespace CoreMVCAgenda.ViewComponents
 
         public async Task<IViewComponentResult> InvokeAsync()
         {
-            int id = 0; 
-            Int32.TryParse(HttpContext.Session.GetString("userId"),out id);
-            List<aevent> events = await repository.Events.Where(e => e.userID == 0 || e.userID == id).OrderBy(e => e.startTime).ToListAsync();
+            int userID = Int32.Parse(HttpContext.Session.GetString("userId"));
+            List<aevent> events = await repository.Events.Where(e => e.userID == 0 || e.userID == userID).OrderBy(e => e.startTime).ToListAsync();
             return View(events);
         }
 

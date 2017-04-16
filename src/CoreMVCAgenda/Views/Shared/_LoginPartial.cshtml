@@ -1,4 +1,7 @@
-﻿@if (User.Identity.IsAuthenticated)
+﻿@{ 
+    byte[] sessionvalue;
+}
+@if (User.Identity.IsAuthenticated && Context.Session.TryGetValue("userId", out sessionvalue))
 {
     <text>
     Hello, @Html.ActionLink(User.Claims.First().Value, "Edit", "Users", null, htmlAttributes: new { @class = "username", title = "Profile" })!
