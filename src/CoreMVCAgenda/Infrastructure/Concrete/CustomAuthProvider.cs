@@ -56,5 +56,22 @@ namespace CoreMVCAgenda.Infrastructure.Concrete
         {
                 this.repository.SaveUser(user);            
         }
+
+        public int GetSessionUserid(string username, HttpContext context)
+        {
+            int userid = 0;
+            if (!Int32.TryParse(context.Session.GetString("userId"), out userid)) {
+                if (this.repository.Users.ToList().Exists(m => m.username == username))
+                {
+                    context.Session.SetString("userId", this.repository.Users.FirstOrDefault(m => m.username == username).ID.ToString());
+                    Int32.TryParse(context.Session.GetString("userId"), out userid);
+                }
+                else
+                {
+                    context.Authentication.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme).Wait();
+                }
+            }
+            return userid;
+        }
     }
 }

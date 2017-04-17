@@ -9,6 +9,7 @@ using CoreMVCAgenda.Models;
 using CoreMVCAgenda.Domain.Entities;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Authorization;
+using CoreMVCAgenda.Infrastructure.Concrete;
 
 // For more information on enabling MVC for empty projects, visit http://go.microsoft.com/fwlink/?LinkID=397860
 

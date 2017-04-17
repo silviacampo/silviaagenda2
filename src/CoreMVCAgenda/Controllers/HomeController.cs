@@ -3,6 +3,7 @@
 using Microsoft.AspNetCore.Authorization;
 using CoreMVCAgenda.Infrastructure;
 using CoreMVCAgenda.Domain.Entities;
+using Microsoft.AspNetCore.Diagnostics;
 
 namespace CoreMVCAgenda.Controllers
 {
@@ -13,13 +14,7 @@ namespace CoreMVCAgenda.Controllers
         {
             _Context = context;
             _Context.Database.EnsureCreated();
-            
-            //to the method
-            ///********
-            //var entry = new user() { username = "John", email = "jonh@Winston" };
-
-            //context.Add(entry);
-            //context.SaveChanges();
+        
         }
 
         public IActionResult Index()
@@ -44,7 +39,8 @@ namespace CoreMVCAgenda.Controllers
 
         public IActionResult Error()
         {
-            return View();
+            var feature = this.HttpContext.Features.Get<IExceptionHandlerFeature>();
+            return View("~/Views/Shared/Error.cshtml", feature?.Error);
         }
     }
 }
