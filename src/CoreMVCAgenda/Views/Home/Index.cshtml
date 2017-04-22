@@ -5,14 +5,12 @@
 <div class="row">
     <div class="col-lg-10 col-md-10 col-sm-12 col-xs-12">
         <section id="calendarSection">
-@{
-    byte[] sessionvalue;
-}
-@if (User.Identity.IsAuthenticated && Context.Session.TryGetValue("userId", out sessionvalue))
+@if (User.Identity.IsAuthenticated)
             {
-                @await Component.InvokeAsync(nameof(Calendar), new {})
+                int userID = Int32.Parse(User.Claims.First(c => c.Type == "User_Id").Value);
+                @await Component.InvokeAsync(nameof(Calendar), new { userID})
 
-                if (User.Claims.First().Value == "admin")
+                if (User.Claims.First(c => c.Type == "Name").Value == "admin")
                 {
                     <ul>
                         <li>@Html.ActionLink("Users", "Index", "Users")</li>
@@ -36,7 +34,7 @@
     </div>
     <div class="col-lg-2 col-md-2 col-sm-4 col-xs-6">
         <section id="menuSection">
-@if (User.Identity.IsAuthenticated && Context.Session.TryGetValue("userId", out sessionvalue))
+@if (User.Identity.IsAuthenticated)
             {
                 <h3>Use the following links:</h3>
                 <ul>
@@ -44,7 +42,7 @@
                     <li><a asp-controller= "Events" asp-action= "Index" asp-route-page="1" target="_blank">Events</a ></li>
                     <li><a asp-controller= "Locations" asp-action="Index" asp-route-page="1" target= "_blank">Adresses</a ></li>
                 </ul>
-                if (User.Claims.First().Value == "admin")
+                if (User.Claims.First(c => c.Type == "Name").Value == "admin")
                 {
                     <ul>
                         <li>@Html.ActionLink("Users", "Index", "Users")</li>

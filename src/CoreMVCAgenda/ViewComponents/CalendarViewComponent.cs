@@ -22,9 +22,8 @@ namespace CoreMVCAgenda.ViewComponents
             repository = repo;
         }
 
-        public async Task<IViewComponentResult> InvokeAsync()
+        public async Task<IViewComponentResult> InvokeAsync(int userID)
         {
-            int userID = Int32.Parse(HttpContext.Session.GetString("userId"));
             List<aevent> events = await repository.Events.Where(e => e.userID == 0 || e.userID == userID).OrderBy(e => e.startTime).ToListAsync();
             return View(events);
         }

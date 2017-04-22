@@ -1,10 +1,7 @@
-﻿@{ 
-    byte[] sessionvalue;
-}
-@if (User.Identity.IsAuthenticated && Context.Session.TryGetValue("userId", out sessionvalue))
+﻿@if (User.Identity.IsAuthenticated)
 {
     <text>
-    Hello, @Html.ActionLink(User.Claims.First().Value, "Edit", "Users", null, htmlAttributes: new { @class = "username", title = "Profile" })!
+    Hello, @Html.ActionLink(User.Claims.First(c => c.Type == "Name").Value, "Edit", "Users", null, htmlAttributes: new { @class = "username", title = "Profile" })!
     @using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm" }))
     {
         @Html.AntiForgeryToken()

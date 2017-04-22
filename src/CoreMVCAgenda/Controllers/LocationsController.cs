@@ -31,7 +31,7 @@ namespace CoreMVCAgenda.Controllers
         public int pageSize = 5;
         public ActionResult Index(int page = 1)
         {
-            var allLocations = repository.Locations.Where(l => User.Claims.First().Value == "" || l.user.username == User.Claims.First().Value).OrderBy(l => l.description).ToList();
+            var allLocations = repository.Locations.Where(l => User.Claims.First(c => c.Type == "Name").Value == "" || l.user.username == User.Claims.First().Value).OrderBy(l => l.description).ToList();
             var items = allLocations.Skip((page - 1) * pageSize).Take(pageSize).ToList();
             ListViewModel<location> viewModel = new ListViewModel<location>
             {
@@ -40,9 +40,9 @@ namespace CoreMVCAgenda.Controllers
                 {
                     CurrentPage = page,
                     ItemsPerPage = pageSize,
-                    TotalItems = User.Claims.First().Value == "" ? repository.Locations.Count() : repository.Locations.Where(e => e.user.username == User.Claims.First().Value).Count()
+                    TotalItems = User.Claims.First(c => c.Type == "Name").Value == "" ? repository.Locations.Count() : repository.Locations.Where(e => e.user.username == User.Claims.First().Value).Count()
                 },
-                Current = User.Claims.First().Value
+                Current = User.Claims.First(c => c.Type == "Name").Value
             };
 
             return View(viewModel);
@@ -67,7 +67,7 @@ namespace CoreMVCAgenda.Controllers
         public ActionResult Create()
         {
             location l = new location();
-            l.userID = Int32.Parse(HttpContext.Session.GetString("userId"));
+            l.userID = Int32.Parse(User.Claims.First(c => c.Type == "User_Id").Value);
             return View(l);
         }
 
@@ -96,7 +96,7 @@ namespace CoreMVCAgenda.Controllers
             {
                 return NotFound();
             }
-            location.userID = Int32.Parse(HttpContext.Session.GetString("userId"));
+            location.userID = Int32.Parse(User.Claims.First(c => c.Type == "User_Id").Value);
             return View(location);
         }
 

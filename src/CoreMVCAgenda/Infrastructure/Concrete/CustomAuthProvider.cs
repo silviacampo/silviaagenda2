@@ -21,12 +21,14 @@ namespace CoreMVCAgenda.Infrastructure.Concrete
 
         public bool Authenticate(string username, string password, bool rememberme, HttpContext context)
         {
-            bool result = ValidateUser(username, password, context); 
+            int user_id = 0;
+            bool result = ValidateUser(username, password, context, out user_id); 
             if (result)
             {
                 Claim[] claims = new[]
         {
-            new Claim("Name", username)
+            new Claim("Name", username),
+            new Claim("User_Id", user_id.ToString()),
         };
                 var identity = new ClaimsIdentity(claims,
                     CookieAuthenticationDefaults.AuthenticationScheme);
@@ -36,14 +38,16 @@ namespace CoreMVCAgenda.Infrastructure.Concrete
             return result;
         }
 
-        private bool ValidateUser(string username, string password, HttpContext context)
+        private bool ValidateUser(string username, string password, HttpContext context, out int userid)
         {
             if (this.repository.Users.ToList().Exists(m => m.username == username && m.password == password)) {
-                context.Session.SetString("userId", this.repository.Users.FirstOrDefault(m => m.username == username && m.password == password).ID.ToString());
+                userid = this.repository.Users.FirstOrDefault(m => m.username == username && m.password == password).ID;
                 return true;
             }
             else
-            { return false;
+            {
+                userid = 0;
+                return false;
             }
         }
 
@@ -55,23 +59,6 @@ namespace CoreMVCAgenda.Infrastructure.Concrete
         public void CreateUserAndAccount(Domain.Entities.user user, HttpContext context)
         {
                 this.repository.SaveUser(user);            
-        }
-
-        public int GetSessionUserid(string username, HttpContext context)
-        {
-            int userid = 0;
-            if (!Int32.TryParse(context.Session.GetString("userId"), out userid)) {
-                if (this.repository.Users.ToList().Exists(m => m.username == username))
-                {
-                    context.Session.SetString("userId", this.repository.Users.FirstOrDefault(m => m.username == username).ID.ToString());
-                    Int32.TryParse(context.Session.GetString("userId"), out userid);
-                }
-                else
-                {
-                    context.Authentication.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme).Wait();
-                }
-            }
-            return userid;
         }
     }
 }

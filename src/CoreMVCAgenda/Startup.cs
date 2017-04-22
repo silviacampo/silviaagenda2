@@ -60,7 +60,7 @@ namespace CoreMVCApp
 
 
             services.AddMvc();
-            services.AddDistributedMemoryCache(); // Adds a default in-memory implementation of IDistributedCache
+            services.AddMemoryCache(); // Adds a default in-memory implementation of IDistributedCache
             services.AddSession(options =>
             {
                 // Set a short timeout for easy testing.

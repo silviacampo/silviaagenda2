@@ -30,7 +30,7 @@ namespace CoreMVCAgenda.Controllers
         public int pageSize = 5;
         public ViewResult Index(int page = 1)
         {
-            var allEvents = repository.Events.Where(e => User.Claims.First().Value == "" || e.user.username == User.Claims.First().Value).OrderByDescending(e => e.startTime).ToList();
+            var allEvents = repository.Events.Where(e => User.Claims.First(c => c.Type == "Name").Value == "" || e.user.username == User.Claims.First(c => c.Type == "Name").Value).OrderByDescending(e => e.startTime).ToList();
             var items = allEvents.Skip((page - 1) * pageSize).Take(pageSize).ToList();
             ListViewModel<aevent> viewModel = new ListViewModel<aevent>
             { 
@@ -39,9 +39,9 @@ namespace CoreMVCAgenda.Controllers
                 {
                     CurrentPage = page,
                     ItemsPerPage = pageSize,
-                    TotalItems = User.Claims.First().Value == "" ? repository.Events.Count() : repository.Events.Where(e => e.user.username == User.Claims.First().Value).Count()
+                    TotalItems = User.Claims.First(c => c.Type == "Name").Value == "" ? repository.Events.Count() : repository.Events.Where(e => e.user.username == User.Claims.First(c => c.Type == "Name").Value).Count()
                 },
-                Current = User.Claims.First().Value
+                Current = User.Claims.First(c => c.Type == "Name").Value
             };
            return View(viewModel);
         }
@@ -81,7 +81,7 @@ namespace CoreMVCAgenda.Controllers
                 start = start.Replace('!', ':');
                 startTimeObj = DateTime.Parse(start);
             }
-            int userId = Int32.Parse(HttpContext.Session.GetString("userId"));
+            int userId = Int32.Parse(User.Claims.First(c => c.Type == "User_Id").Value);
             return View(new aevent { startTime = startTimeObj, userID = userId });
         }
 
@@ -121,7 +121,7 @@ namespace CoreMVCAgenda.Controllers
             {
                 return NotFound();
             }
-            aevent.userID = Int32.Parse(HttpContext.Session.GetString("userId"));
+            aevent.userID = Int32.Parse(User.Claims.First(c => c.Type == "User_Id").Value);
             return View(aevent);
         }
 
@@ -201,7 +201,7 @@ namespace CoreMVCAgenda.Controllers
         //    aevent aevent = this.repository.Events.SingleOrDefault(a => a.id == id);
         //    this.repository.DeleteEvent(aevent);
 
-        //    if (User.Claims.First().Value == "admin")
+        //    if (User.Claims.First(c => c.Type == "Name").Value == "admin")
         //    {
         //        return RedirectToAction("Index");
         //    }
