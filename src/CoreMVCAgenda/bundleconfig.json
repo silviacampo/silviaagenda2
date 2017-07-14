@@ -13,8 +13,8 @@
     "inputFiles": [
       "wwwroot/lib/bootstrap/dist/css/bootstrap.css",
       "wwwroot/lib/bootstrap/dist/css/bootstrap-notify.css",
-      "wwwroot/lib/bootstrap/dist/css/bootstrap-theme.css",
-      "wwwroot/lib/bootstrap/dist/font-awesome/css/font-awesome.css"
+      "wwwroot/lib/bootstrap/dist/css/bootstrap-theme.css"//,
+      //"wwwroot/lib/bootstrap/dist/font-awesome/css/font-awesome.css"
     ],
     "outputFileName": "wwwroot/lib/bootstrap/dist/css/bootstrap.min.css"
   },
