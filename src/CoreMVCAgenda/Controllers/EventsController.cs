@@ -10,6 +10,7 @@ using CoreMVCAgenda.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
 
 namespace CoreMVCAgenda.Controllers
 {
@@ -28,9 +29,9 @@ namespace CoreMVCAgenda.Controllers
         //
         // GET: /Events/
         public int pageSize = 5;
-        public ViewResult Index(int page = 1)
+        public async Task<ActionResult> Index(int page = 1)
         {
-            var allEvents = repository.Events.Where(e => User.Claims.First(c => c.Type == "Name").Value == "" || e.user.username == User.Claims.First(c => c.Type == "Name").Value).OrderByDescending(e => e.startTime).ToList();
+            var allEvents = await repository.Events.Where(e => User.Claims.First(c => c.Type == "Name").Value == "" || e.user.username == User.Claims.First(c => c.Type == "Name").Value).OrderByDescending(e => e.startTime).ToListAsync();
             var items = allEvents.Skip((page - 1) * pageSize).Take(pageSize).ToList();
             ListViewModel<aevent> viewModel = new ListViewModel<aevent>
             { 

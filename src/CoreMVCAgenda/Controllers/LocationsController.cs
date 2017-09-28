@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
@@ -7,9 +6,8 @@ using CoreMVCAgenda.Infrastructure;
 using CoreMVCAgenda.Infrastructure.Abstract;
 using CoreMVCAgenda.Models;
 using CoreMVCAgenda.Domain.Entities;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Authorization;
-using CoreMVCAgenda.Infrastructure.Concrete;
+using Microsoft.EntityFrameworkCore;
 
 // For more information on enabling MVC for empty projects, visit http://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -29,9 +27,9 @@ namespace CoreMVCAgenda.Controllers
         //
         // GET: /Locations/
         public int pageSize = 5;
-        public ActionResult Index(int page = 1)
+        public async Task<ActionResult> Index(int page = 1)
         {
-            var allLocations = repository.Locations.Where(l => User.Claims.First(c => c.Type == "Name").Value == "" || l.user.username == User.Claims.First().Value).OrderBy(l => l.description).ToList();
+            var allLocations = await repository.Locations.Where(l => User.Claims.First(c => c.Type == "Name").Value == "" || l.user.username == User.Claims.First().Value).OrderBy(l => l.description).ToListAsync();
             var items = allLocations.Skip((page - 1) * pageSize).Take(pageSize).ToList();
             ListViewModel<location> viewModel = new ListViewModel<location>
             {
@@ -51,9 +49,9 @@ namespace CoreMVCAgenda.Controllers
         //
         // GET: /Locations/Details/5
 
-        public ActionResult Details(int id = 0)
+        public async Task<ActionResult> Details(int id = 0)
         {
-            location location = repository.Locations.Single(l => l.ID == id);
+            location location = await repository.Locations.SingleAsync(l => l.ID == id);
             if (location == null)
             {
                 return NotFound();
@@ -75,7 +73,7 @@ namespace CoreMVCAgenda.Controllers
         // POST: /Locations/Create
 
         [HttpPost]
-        public ActionResult Create(location location)
+        public async Task<ActionResult> Create(location location)
         {
             if (ModelState.IsValid)
             {
@@ -104,7 +102,7 @@ namespace CoreMVCAgenda.Controllers
         // POST: /Locations/Edit/5
 
         [HttpPost]
-        public ActionResult Edit(Domain.Entities.location location)
+        public async Task<ActionResult> Edit(Domain.Entities.location location)
         {
             if (ModelState.IsValid)
             {

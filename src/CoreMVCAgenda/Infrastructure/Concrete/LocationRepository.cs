@@ -22,7 +22,7 @@ namespace CoreMVCAgenda.Infrastructure.Concrete
             }
         }
 
-        public void SaveLocation(location location)
+        public async void SaveLocation(location location)
         {
             if (location.ID == 0)
             {
@@ -32,7 +32,7 @@ namespace CoreMVCAgenda.Infrastructure.Concrete
             {
                 context.location.Find(location.ID).CopyFrom(location);
             }
-            context.SaveChanges();
+            await context.SaveChangesAsync();
         }
 
         public bool DeleteLocation(location location)
@@ -40,7 +40,7 @@ namespace CoreMVCAgenda.Infrastructure.Concrete
             try
             {
                 context.location.Remove(location);
-                context.SaveChanges();
+                context.SaveChangesAsync();
                 return true;
             }
             catch
