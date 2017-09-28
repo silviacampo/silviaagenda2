@@ -47,12 +47,6 @@ namespace CoreMVCAgenda.Controllers
            return View(viewModel);
         }
 
-        public ViewResult Calendar(string id = "")
-        {
-            List<aevent> events = repository.Events.Where(e => id == "" || e.user.username == id).OrderBy(e => e.startTime).ToList();
-            return View(events);
-        }
-
         //
         // GET: /Events/Details/5
 
