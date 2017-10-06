@@ -1,4 +1,9 @@
-﻿using System;
+﻿//https://xunit.github.io/docs/getting-started-desktop.html
+//nuget Xunit.runner.visualstudio
+//Test >> Windows >> testExplorer
+
+
+using System;
 using Xunit;
 
 namespace Tests
