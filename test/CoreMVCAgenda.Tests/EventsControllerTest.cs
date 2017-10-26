@@ -37,7 +37,7 @@
         {
             //Arrange
             Mock<IEventRepository> mock = new Mock<IEventRepository>();
-            mock.Setup(m => m.Events).Returns(events.AsQueryable()));
+            mock.Setup(m => m.Events).Returns(events.AsQueryable());
             EventsController controller = new EventsController(mock.Object);
             controller.pageSize = 3;
 

@@ -193,11 +193,11 @@ namespace CoreMVCAgenda.Controllers
             }
         }
 
-        public PartialViewResult Menu(int? user_id = null)
-        {
-            ViewData["SelectedUser"] = user_id;
-            return PartialView(repository.Users.OrderBy(u => u.username));
-        }
+        //public PartialViewResult Menu(int? user_id = null)
+        //{
+        //    ViewData["SelectedUser"] = user_id;
+        //    return PartialView(repository.Users.OrderBy(u => u.username));
+        //}
 
         //public RedirectToRouteResult ResetPassword(int id, string returnUrl)
         //{

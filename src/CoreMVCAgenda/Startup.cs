@@ -52,11 +52,11 @@ namespace CoreMVCApp
         
             });
 
-            services.AddTransient<IUserRepository, UserRepository>();
-            services.AddTransient<IEventRepository,EventRepository>();
-            services.AddTransient<ILocationRepository,LocationRepository>();
-            services.AddTransient<ICommentRepository,CommentRepository>();
-            services.AddTransient<IAuthProvider, CustomAuthProvider>();
+            services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IEventRepository,EventRepository>();
+            services.AddScoped<ILocationRepository,LocationRepository>();
+            services.AddScoped<ICommentRepository,CommentRepository>();
+            services.AddScoped<IAuthProvider, CustomAuthProvider>();
 
 
             services.AddMvc();

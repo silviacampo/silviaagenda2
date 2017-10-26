@@ -12,9 +12,9 @@ namespace CoreMVCAgenda.Infrastructure.Abstract
         void SaveUser(user user);
         void DeleteUser(user user);
 
-        void AddUser(user user);
+        //void AddUser(user user);
         user FindUser(int user_id);
-        IEnumerable<user> ListUsers(int pageSize, int pageIndex);
-        void SubmitChanges();
+        //IEnumerable<user> ListUsers(int pageSize, int pageIndex);
+        //void SubmitChanges();
     }
 }

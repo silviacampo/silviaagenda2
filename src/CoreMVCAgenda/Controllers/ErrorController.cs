@@ -8,12 +8,12 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CoreMVCAgenda.Controllers
 {
-    public class ErrorController : Controller
-    {
-        // GET: /<controller>/
-        public IActionResult Index()
-        {
-            return View();
-        }
-    }
+    //public class ErrorController : Controller
+    //{
+    //    // GET: /<controller>/
+    //    public IActionResult Index()
+    //    {
+    //        return View();
+    //    }
+    //}
 }

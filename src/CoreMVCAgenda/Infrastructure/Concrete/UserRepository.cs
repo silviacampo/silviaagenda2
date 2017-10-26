@@ -41,24 +41,24 @@ namespace CoreMVCAgenda.Infrastructure.Concrete
             context.SaveChanges();
         }
 
-        public void AddUser(user user)
-        {
-            context.user.Add(user);
-        }
+        //public void AddUser(user user)
+        //{
+        //    context.user.Add(user);
+        //}
 
         public user FindUser(int user_id)
         {
             return context.user.Single(u => u.ID == user_id);
         }
 
-        public IEnumerable<user> ListUsers(int pageSize, int pageIndex)
-        {
-            return context.user.OrderBy(u => u.username).Skip((pageIndex - 1) * pageSize).Take(pageSize).ToList();
-        }
+        //public IEnumerable<user> ListUsers(int pageSize, int pageIndex)
+        //{
+        //    return context.user.OrderBy(u => u.username).Skip((pageIndex - 1) * pageSize).Take(pageSize).ToList();
+        //}
 
-        public void SubmitChanges()
-        {
-            context.SaveChanges();
-        }
+        //public void SubmitChanges()
+        //{
+        //    context.SaveChanges();
+        //}
     }
 }

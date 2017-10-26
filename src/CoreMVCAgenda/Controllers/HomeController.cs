@@ -9,14 +9,6 @@ namespace CoreMVCAgenda.Controllers
 {
     public class HomeController : Controller
     {
-        private AgendaContext _Context;
-        public HomeController(AgendaContext context)
-        {
-            _Context = context;
-            _Context.Database.EnsureCreated();
-        
-        }
-
         public IActionResult Index()
         {
             ViewData["Message"] = CoreMVCAgenda.Resources.Home.homeIndexMsg;
