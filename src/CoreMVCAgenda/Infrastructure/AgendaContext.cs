@@ -20,20 +20,16 @@ namespace CoreMVCAgenda.Infrastructure
        // public DbSet<friend> friend { get; set; }
         public DbSet<comment> comment { get; set; }
 
-        //public override int SaveChanges()
-        //{
-        //    try
-        //    {
-        //        return base.SaveChanges();
-        //    }
-        //    catch (DbEntityValidationException e)
-        //    {
-        //        //if (DEBUG) {
-        //        var newException = new FormattedDbEntityValidationException(e);
-        //        throw newException;
-        //        //}
-
-        //    }
-        //}
+        public override int SaveChanges()
+        {
+            try
+            {
+                return base.SaveChanges();
+            }
+            catch (Exception e)
+            {
+                return 0;
+            }
+        }
     }
 }

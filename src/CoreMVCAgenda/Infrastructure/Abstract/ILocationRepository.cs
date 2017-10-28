@@ -10,7 +10,7 @@ namespace CoreMVCAgenda.Infrastructure.Abstract
     {
         IQueryable<location> Locations { get; }
 
-        void SaveLocation(location location);
+        bool SaveLocation(location location);
         bool DeleteLocation(location location);
     }
 }

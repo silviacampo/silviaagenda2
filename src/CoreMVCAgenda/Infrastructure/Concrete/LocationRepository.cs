@@ -2,6 +2,7 @@
 using CoreMVCAgenda.Infrastructure.Abstract;
 using System;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace CoreMVCAgenda.Infrastructure.Concrete
 {
@@ -22,7 +23,7 @@ namespace CoreMVCAgenda.Infrastructure.Concrete
             }
         }
 
-        public async void SaveLocation(location location)
+        public bool SaveLocation(location location)
         {
             if (location.ID == 0)
             {
@@ -32,7 +33,8 @@ namespace CoreMVCAgenda.Infrastructure.Concrete
             {
                 context.location.Find(location.ID).CopyFrom(location);
             }
-            await context.SaveChangesAsync();
+            context.SaveChanges();
+            return true;
         }
 
         public bool DeleteLocation(location location)

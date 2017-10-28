@@ -59,7 +59,12 @@ namespace CoreMVCApp
             services.AddScoped<IAuthProvider, CustomAuthProvider>();
 
 
-            services.AddMvc();
+            services.AddMvc()
+                .AddJsonOptions(options =>
+                {
+                    options.SerializerSettings.PreserveReferencesHandling = Newtonsoft.Json.PreserveReferencesHandling.Objects;
+                });
+            ;
             services.AddMemoryCache(); // Adds a default in-memory implementation of IDistributedCache
             services.AddSession(options =>
             {

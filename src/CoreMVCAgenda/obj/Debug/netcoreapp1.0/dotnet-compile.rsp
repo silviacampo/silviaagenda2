@@ -232,6 +232,8 @@
 --resource:"D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\obj\Debug\netcoreapp1.0\CoreMVCAgendadotnet-compile.deps.json",CoreMVCAgenda.deps.json
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Program.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Startup.cs
+D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\APIControllers\EventsController.cs
+D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\APIControllers\LocationsController.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Controllers\AccountController.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Controllers\CommentsController.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Controllers\ErrorController.cs

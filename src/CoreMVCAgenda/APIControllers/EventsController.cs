@@ -1,0 +1,105 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using CoreMVCAgenda.Domain.Entities;
+using CoreMVCAgenda.Infrastructure.Abstract;
+using CoreMVCAgenda.Models;
+
+namespace CoreMVCAgenda.APIControllers
+{
+    [Route("api/[controller]")]
+    public class EventsController : Controller
+    {
+        private IEventRepository repository;
+
+        public EventsController(IEventRepository repo)
+        {
+            repository = repo;
+        }
+
+        // GET: api/events
+        [HttpGet]
+        public IEnumerable<aevent> Get()
+        {
+            aevent[] items = repository.Events.OrderByDescending(e => e.startTime).ToArray();
+         
+            return items;
+        }
+
+        // GET api/events/5
+        [HttpGet("{id}", Name = "GetEvent")]
+        public IActionResult Get(int id)
+        {
+            aevent item = repository.Events.SingleOrDefault(e => e.ID == id);
+            if (item == null)
+            {
+                return NotFound();
+            }
+            return new ObjectResult(item);
+        }
+
+        // POST api/events
+        //Content-Type: application/json;
+        //{"$id":"15","title":"test111","description":"tset","userID":1,"locationID":1,"startTime":"2017-03-15T18:26:00","endTime":"2017-03-15T23:26:00","url":null,"comments":null}
+        [HttpPost]
+        public IActionResult Post([FromBody]aevent item)
+        {
+            if (item == null)
+            {
+                return BadRequest();
+            }
+            if (ModelState.IsValid)
+            {
+                if (this.repository.SaveEvent(item))
+                {
+                    return CreatedAtRoute("GetEvent", new { id = item.ID }, item);
+                }
+            }
+            return new BadRequestObjectResult(ModelState);         
+        }
+
+        // PUT api/events/1
+        //Content-Type: application/json;
+        //{"$id":"15","id":1,"title":"test","description":"tset","userID":1,"user":{"$id":"16","id":1,"username":"silvia","password":"beatriz","email":"silviabeacampo@yahoo.ca","isAdmin":false,"role":0},"locationID":1,"location":{"$id":"17","id":1,"description":"test","address":"tes","postalcode":"tse","city":"tse","country":"tse","timezone":0,"aevents":[{"$ref":"15"}],"userID":1,"user":{"$ref":"16"},"label":"test - tes, tse - tse (tse)","shortLabel":"test","fullAddress":"tes, tse - tse (tse)"},"startTime":"2017-03-15T18:26:00","endTime":"2017-03-15T23:26:00","url":null,"comments":null}
+        [HttpPut("{id}")]
+        public IActionResult Put(int id, [FromBody]aevent item)
+        {
+            if (item == null || item.ID != id)
+            {
+                return BadRequest();
+            }
+
+            aevent aevent = repository.Events.SingleOrDefault(l => l.ID == id);
+
+            if (aevent == null)
+            {
+                return NotFound();
+            }
+
+            aevent.CopyFrom(item);
+
+            if (ModelState.IsValid)
+            {
+                if (this.repository.SaveEvent(aevent))
+                {
+                    return new NoContentResult();
+                }
+            }
+            return new BadRequestObjectResult(ModelState);
+        }
+
+        // DELETE api/events/5
+        [HttpDelete("{id}")]
+        public IActionResult Delete(int id)
+        {
+            aevent aevent = repository.Events.SingleOrDefault(l => l.ID == id);
+            if (aevent == null) {
+                return NotFound();
+            }
+            repository.DeleteEvent(aevent);
+            return new NoContentResult();
+        }
+    }
+}
