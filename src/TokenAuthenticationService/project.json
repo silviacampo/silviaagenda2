@@ -1,0 +1,63 @@
+{
+  "dependencies": {
+    "Microsoft.NETCore.App": {
+      "version": "1.0.1",
+      "type": "platform"
+    },
+    "Microsoft.AspNetCore.Diagnostics": "1.0.0",
+    "Microsoft.AspNetCore.Server.IISIntegration": "1.0.0",
+    "Microsoft.AspNetCore.Server.Kestrel": "1.0.1",
+    "Microsoft.Extensions.Logging.Console": "1.0.0",
+    "Microsoft.AspNetCore.Mvc.ViewFeatures": "1.1.2",
+    "microsoft.aspnetcore.identity.entityframeworkcore": "1.1.2",
+    "Microsoft.AspNetCore.Mvc": "1.1.2",
+    "Microsoft.AspNetCore.StaticFiles": "1.1.2",
+    "Microsoft.AspNetCore": "1.1.2",
+    "OpenIddict": "1.0.0-rc1-final",
+    "OpenIddict.Mvc": "1.0.0-rc1-final",
+    "OpenIddict.EntityFrameworkCore": "1.0.0-rc1-final",
+    "Pomelo.EntityFrameworkCore.MySql": "1.1.0",
+    "AspNet.Security.OAuth.Validation": "1.0.0",
+    "MySql.Data.core": "7.0.4-IR-191",
+    "Microsoft.VisualStudio.Web.BrowserLink": "1.1.2",
+    "microsoft.extensions.logging.debug": "1.1.2",
+    "microsoft.aspnetcore.diagnostics.entityframeworkcore": "1.1.2",
+    "microsoft.extensions.configuration.usersecrets": "1.1.2",
+    "Microsoft.AspNetCore.Authentication.Cookies": "1.1.2"
+  },
+
+  "tools": {
+    "Microsoft.AspNetCore.Server.IISIntegration.Tools": "1.0.0-preview2-final"
+  },
+
+  "frameworks": {
+    "netcoreapp1.0": {
+      "imports": [
+        "dotnet5.6",
+        "portable-net45+win8"
+      ]
+    }
+  },
+
+  "buildOptions": {
+    "emitEntryPoint": true,
+    "preserveCompilationContext": true
+  },
+
+  "runtimeOptions": {
+    "configProperties": {
+      "System.GC.Server": true
+    }
+  },
+
+  "publishOptions": {
+    "include": [
+      "wwwroot",
+      "web.config"
+    ]
+  },
+
+  "scripts": {
+    "postpublish": [ "dotnet publish-iis --publish-folder %publish:OutputPath% --framework %publish:FullTargetFramework%" ]
+  }
+}
