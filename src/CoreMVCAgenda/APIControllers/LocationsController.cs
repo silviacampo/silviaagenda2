@@ -5,10 +5,13 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using CoreMVCAgenda.Infrastructure.Abstract;
 using CoreMVCAgenda.Domain.Entities;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 
 namespace CoreMVCAgenda.APIControllers
 {
     [Route("api/[controller]")]
+    [Authorize(ActiveAuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public class LocationsController : Controller
     {
                 private ILocationRepository repository;

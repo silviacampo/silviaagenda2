@@ -6,10 +6,13 @@ using Microsoft.AspNetCore.Mvc;
 using CoreMVCAgenda.Domain.Entities;
 using CoreMVCAgenda.Infrastructure.Abstract;
 using CoreMVCAgenda.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 
 namespace CoreMVCAgenda.APIControllers
 {
     [Route("api/[controller]")]
+    [Authorize(ActiveAuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public class EventsController : Controller
     {
         private IEventRepository repository;

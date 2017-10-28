@@ -1,3 +1,7 @@
+#:D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\CoreMVCAgenda.xproj
+D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\CoreMVCAgenda.xproj|D:\Silvia\Repos\CoreMVCAgenda\library\CoreMVCAgenda.Domain\CoreMVCAgenda.Domain.xproj
+D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\CoreMVCAgenda.xproj|D:\Silvia\Repos\CoreMVCAgenda\library\CoreMVCAgenda.Resources\CoreMVCAgenda.Resources.xproj
+D:\Silvia\Repos\CoreMVCAgenda\library\CoreMVCAgenda.Domain\CoreMVCAgenda.Domain.xproj|D:\Silvia\Repos\CoreMVCAgenda\library\CoreMVCAgenda.Resources\CoreMVCAgenda.Resources.xproj
 #:D:\Silvia\Repos\CoreMVCAgenda\test\CoreMVCAgenda.Tests\CoreMVCAgenda.Tests.xproj
 D:\Silvia\Repos\CoreMVCAgenda\test\CoreMVCAgenda.Tests\CoreMVCAgenda.Tests.xproj|D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\CoreMVCAgenda.xproj
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\CoreMVCAgenda.xproj|D:\Silvia\Repos\CoreMVCAgenda\library\CoreMVCAgenda.Domain\CoreMVCAgenda.Domain.xproj

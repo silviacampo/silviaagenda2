@@ -58,6 +58,13 @@ namespace CoreMVCApp
             services.AddScoped<ICommentRepository,CommentRepository>();
             services.AddScoped<IAuthProvider, CustomAuthProvider>();
 
+            services.AddCors(options => {
+                options.AddPolicy("CorsPolicy",
+            builder => builder.AllowAnyOrigin()
+                              .AllowAnyMethod()
+                              .AllowAnyHeader()
+                              .AllowCredentials());
+            });
 
             services.AddMvc()
                 .AddJsonOptions(options =>
@@ -113,14 +120,23 @@ namespace CoreMVCApp
 
             app.UseCookieAuthentication(new CookieAuthenticationOptions
             {
-                LoginPath = new PathString("/Account/Login"),
+               LoginPath = new PathString("/Account/Login"),
                 AutomaticAuthenticate = true,
                 AutomaticChallenge = true
+            });
+
+            app.UseJwtBearerAuthentication(new JwtBearerOptions()
+            {
+                Audience = "http://localhost:8087/agenda", //this server
+                Authority = "http://localhost:56662/", //authentication server
+                AutomaticAuthenticate = false,
+                RequireHttpsMetadata = false
             });
 
             // IMPORTANT: This session call MUST go before UseMvc()
             app.UseSession();
 
+            app.UseCors("CorsPolicy");
 
             app.UseMvc(routes =>
             {
