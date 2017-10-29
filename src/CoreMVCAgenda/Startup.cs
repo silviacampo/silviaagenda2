@@ -57,6 +57,7 @@ namespace CoreMVCApp
             services.AddScoped<ILocationRepository,LocationRepository>();
             services.AddScoped<ICommentRepository,CommentRepository>();
             services.AddScoped<IAuthProvider, CustomAuthProvider>();
+            services.AddScoped<ITokenProvider, TokenProvider>();
 
             services.AddCors(options => {
                 options.AddPolicy("CorsPolicy",

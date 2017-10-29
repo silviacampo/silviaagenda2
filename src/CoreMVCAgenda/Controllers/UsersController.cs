@@ -16,11 +16,13 @@ namespace CoreMVCAgenda.Controllers
     {
         private AgendaContext context;
         private IUserRepository repository;
+        private ITokenProvider tokenProvider;
 
-        public UsersController(AgendaContext cont, IUserRepository repo)
+        public UsersController(AgendaContext cont, IUserRepository repo, ITokenProvider token)
         {
             context = cont;
             repository = repo;
+            tokenProvider = token;
         }
 
         //
@@ -58,29 +60,29 @@ namespace CoreMVCAgenda.Controllers
         //
         // GET: /Users/Create
 
-        public ActionResult Create()
-        {
-            return View("Edit", new user());
-        }
+        //public ActionResult Create()
+        //{
+        //    return View("Edit", new user());
+        //}
 
         //
         // POST: /Users/Create
 
-        [HttpPost]
-        public ActionResult Create(user user)
-        {
-            if (ModelState.IsValid)
-            {
-                repository.SaveUser(user);
-                TempData["message"] = string.Format("{0} has been saved", user.username);
+        //[HttpPost]
+        //public ActionResult Create(user user)
+        //{
+        //    if (ModelState.IsValid)
+        //    {
+        //        repository.SaveUser(user);
+        //        TempData["message"] = string.Format("{0} has been saved", user.username);
 
-                return RedirectToAction("Index");
-            }
-            else
-            {
-                return View(user);
-            }
-        }
+        //        return RedirectToAction("Index");
+        //    }
+        //    else
+        //    {
+        //        return View(user);
+        //    }
+        //}
 
         //
         // GET: /Users/Edit/5
@@ -104,7 +106,18 @@ namespace CoreMVCAgenda.Controllers
         {
             if (ModelState.IsValid)
             {
+                user olduser = repository.FindUser(user.ID);
+                string oldpassword = olduser.password;
+                string oldemail = olduser.email;
                 repository.SaveUser(user);
+                if (oldpassword != user.password)
+                {
+                    tokenProvider.ChangePassword(oldpassword, user);
+                }
+               if (oldemail != user.email)
+                {
+                    tokenProvider.Register(new Models.RegisterModel() { email = user.email, password = user.password, confirmPassword = user.password });
+                }
                 if (User.Claims.First(c => c.Type == "Name").Value == "admin")
                 {
                     return RedirectToAction("Index");

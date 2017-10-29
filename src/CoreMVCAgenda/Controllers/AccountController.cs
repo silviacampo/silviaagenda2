@@ -6,6 +6,8 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.DotNet.ProjectModel;
 using System;
+using System.Net.Http;
+using System.Net.Http.Headers;
 
 namespace CoreMVCAgenda.Controllers
 {
@@ -14,11 +16,13 @@ namespace CoreMVCAgenda.Controllers
     {
         private AgendaContext context;
         private IAuthProvider authProvider;
+        private ITokenProvider tokenProvider;
 
-        public AccountController(AgendaContext cont, IAuthProvider auth)
+        public AccountController(AgendaContext cont, IAuthProvider auth, ITokenProvider token)
         {
             context = cont;
             authProvider = auth;
+            tokenProvider = token;
         }
 
         //
@@ -102,6 +106,9 @@ namespace CoreMVCAgenda.Controllers
                     user.email = model.email;
                     authProvider.CreateUserAndAccount(user, HttpContext);
                     authProvider.Authenticate(model.username, model.password, false, HttpContext);
+
+                    tokenProvider.Register(model);
+
                     return RedirectToAction("Index", "Home");
                 }
                 catch (Exception e)
