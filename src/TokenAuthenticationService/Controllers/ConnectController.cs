@@ -1,5 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
+﻿//https://blogs.msdn.microsoft.com/webdev/2016/10/27/bearer-token-authentication-in-asp-net-core/
+//https://github.com/openiddict/openiddict-samples/blob/master/samples/PasswordFlow/AuthorizationServer/Controllers/AuthorizationController.cs
+//Fiddler:
+//POST
+//http://localhost:56662/auth
+//Headers
+//User-Agent: Fiddler
+//Host: localhost:56662
+//Content-Length: 66
+//Content-Type: application/x-www-form-urlencoded
+//Body
+//grant_type=password&username=silviabeacampo@yahoo.ca&password=#1665Couvrette
+
+//Decode token
+//http://jwt.calebb.net/
+
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
@@ -14,7 +28,6 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http.Authentication;
 using OpenIddict.Core;
 using AspNet.Security.OpenIdConnect.Server;
-using System.Security.Claims;
 using TokenAuthenticationService.Models.ManageViewModels;
 
 namespace TokenAuthenticationService.Controllers

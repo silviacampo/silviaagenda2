@@ -83,10 +83,6 @@ namespace TokenAuthenticationService
                 options.SetAccessTokenLifetime(new TimeSpan(24, 0, 0));
             });
 
-            // Add application services.
-            // services.AddTransient<IEmailSender, AuthMessageSender>();
-            // services.AddTransient<ISmsSender, AuthMessageSender>();
-
             services.Configure<IdentityOptions>(options =>
             {
                 options.ClaimsIdentity.UserNameClaimType = OpenIdConnectConstants.Claims.Name;
