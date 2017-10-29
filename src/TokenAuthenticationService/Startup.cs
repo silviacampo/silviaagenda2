@@ -113,7 +113,7 @@ namespace TokenAuthenticationService
             app.UseIdentity();
 
             // Add external authentication middleware below. To configure them please see https://go.microsoft.com/fwlink/?LinkID=532715
-             InitializeRoles(roleManager);
+            // InitializeRoles(roleManager);
 
             // Register the validation middleware, that is used to decrypt
             // the access tokens and populate the HttpContext.User property.
@@ -131,19 +131,19 @@ namespace TokenAuthenticationService
         }
 
         // Initialize some test roles. In the real world, these would be setup explicitly by a role manager
-        private string[] roles = new[] { "User", "Manager", "Administrator" };
-        private async Task InitializeRoles(RoleManager<IdentityRole> roleManager)
-        {
-            foreach (var role in roles)
-            {
-                if (!await roleManager.RoleExistsAsync(role))
-                {
-                    var newRole = new IdentityRole(role);
-                    await roleManager.CreateAsync(newRole);
-                    // In the real world, there might be claims associated with roles
-                    // _roleManager.AddClaimAsync(newRole, new )
-                }
-            }
-        }
+        //private string[] roles = new[] { "User", "Manager", "Administrator" };
+        //private async Task InitializeRoles(RoleManager<IdentityRole> roleManager)
+        //{
+        //    foreach (var role in roles)
+        //    {
+        //        if (!await roleManager.RoleExistsAsync(role))
+        //        {
+        //            var newRole = new IdentityRole(role);
+        //            await roleManager.CreateAsync(newRole);
+        //            // In the real world, there might be claims associated with roles
+        //            // _roleManager.AddClaimAsync(newRole, new )
+        //        }
+        //    }
+        //}
     }
 }

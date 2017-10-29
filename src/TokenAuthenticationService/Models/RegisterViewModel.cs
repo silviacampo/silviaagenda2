@@ -26,12 +26,5 @@ namespace TokenAuthenticationService.Models
 
         [Display(Name = "Is administrator")]
         public bool IsAdministrator { get; set; }
-
-        //[Display(Name = "Is manager")]
-        //public bool IsManager { get; set; }
-
-        //[Required]
-        //[Display(Name = "Office Number")]
-        //public int OfficeNumber { get; set; }
     }
 }

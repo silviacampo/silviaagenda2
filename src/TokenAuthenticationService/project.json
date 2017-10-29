@@ -23,7 +23,8 @@
     "microsoft.extensions.logging.debug": "1.1.2",
     "microsoft.aspnetcore.diagnostics.entityframeworkcore": "1.1.2",
     "microsoft.extensions.configuration.usersecrets": "1.1.2",
-    "Microsoft.AspNetCore.Authentication.Cookies": "1.1.2"
+    "Microsoft.AspNetCore.Authentication.Cookies": "1.1.2",
+    "Microsoft.EntityFrameworkCore.Design": "1.1.0"
   },
 
   "tools": {
