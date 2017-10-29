@@ -128,7 +128,7 @@ namespace CoreMVCApp
             app.UseJwtBearerAuthentication(new JwtBearerOptions()
             {
                 Audience = "http://localhost:8087/agenda", //this server
-                Authority = "http://localhost:56662/", //authentication server
+                Authority = "http://localhost:8086/tokena", //authentication server
                 AutomaticAuthenticate = false,
                 RequireHttpsMetadata = false
             });

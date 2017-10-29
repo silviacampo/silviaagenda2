@@ -97,6 +97,10 @@ namespace TokenAuthenticationService
             loggerFactory.AddConsole(Configuration.GetSection("Logging"));
             loggerFactory.AddDebug();
 
+            //always the first
+            PathString pathbase = new PathString("/tokena");
+            app.UsePathBase(pathbase);
+
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();

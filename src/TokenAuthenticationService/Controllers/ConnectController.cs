@@ -2,10 +2,9 @@
 //https://github.com/openiddict/openiddict-samples/blob/master/samples/PasswordFlow/AuthorizationServer/Controllers/AuthorizationController.cs
 //Fiddler:
 //POST
-//http://localhost:56662/auth
+//http://localhost:8086/tokena/auth
 //Headers
 //User-Agent: Fiddler
-//Host: localhost:56662
 //Content-Length: 66
 //Content-Type: application/x-www-form-urlencoded
 //Body
