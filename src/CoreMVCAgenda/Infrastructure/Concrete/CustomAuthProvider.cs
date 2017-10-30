@@ -60,5 +60,10 @@ namespace CoreMVCAgenda.Infrastructure.Concrete
         {
                 this.repository.SaveUser(user);            
         }
+
+        public user GetUser(string email)
+        {
+           return this.repository.Users.First(u => u.email == email);
+        }
     }
 }

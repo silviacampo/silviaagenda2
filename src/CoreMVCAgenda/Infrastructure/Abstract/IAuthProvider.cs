@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using CoreMVCAgenda.Domain.Entities;
+using Microsoft.AspNetCore.Http;
 
 namespace CoreMVCAgenda.Infrastructure.Abstract
 {
@@ -9,5 +10,7 @@ namespace CoreMVCAgenda.Infrastructure.Abstract
         void Logout(HttpContext context);
 
         void CreateUserAndAccount(Domain.Entities.user user,HttpContext context);
+
+        user GetUser(string email);
     }
 }

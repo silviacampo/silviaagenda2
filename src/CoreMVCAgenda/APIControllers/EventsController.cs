@@ -23,18 +23,22 @@ namespace CoreMVCAgenda.APIControllers
     public class EventsController : Controller
     {
         private IEventRepository repository;
+        private IAuthProvider authProvider;
 
-        public EventsController(IEventRepository repo)
+        public EventsController(IEventRepository repo, IAuthProvider auth)
         {
             repository = repo;
+            authProvider = auth;
         }
 
         // GET: api/events
         [HttpGet]
         public IEnumerable<aevent> Get()
         {
-            aevent[] items = repository.Events.OrderByDescending(e => e.startTime).ToArray();
-         
+            string name = User.Identities.First().Claims.First(c => c.Type.ToLower() == "name").Value;
+
+            aevent[] items = repository.Events.Where(e => name == "" || e.user.email == name).OrderByDescending(e => e.startTime).ToArray();
+
             return items;
         }
 
@@ -42,7 +46,9 @@ namespace CoreMVCAgenda.APIControllers
         [HttpGet("{id}", Name = "GetEvent")]
         public IActionResult Get(int id)
         {
-            aevent item = repository.Events.SingleOrDefault(e => e.ID == id);
+            string name = User.Identities.First().Claims.First(c => c.Type.ToLower() == "name").Value;
+
+            aevent item = repository.Events.SingleOrDefault(e => e.ID == id && (name == "" || e.user.email == name));
             if (item == null)
             {
                 return NotFound();
@@ -60,6 +66,10 @@ namespace CoreMVCAgenda.APIControllers
             {
                 return BadRequest();
             }
+
+            string name = User.Identities.First().Claims.First(c => c.Type.ToLower() == "name").Value;
+            item.userID = authProvider.GetUser(name).ID;
+
             if (ModelState.IsValid)
             {
                 if (this.repository.SaveEvent(item))
@@ -80,8 +90,8 @@ namespace CoreMVCAgenda.APIControllers
             {
                 return BadRequest();
             }
-
-            aevent aevent = repository.Events.SingleOrDefault(l => l.ID == id);
+            string name = User.Identities.First().Claims.First(c => c.Type.ToLower() == "name").Value;
+            aevent aevent = repository.Events.SingleOrDefault(l => l.ID == id && (name == "" || l.user.email == name));
 
             if (aevent == null)
             {
@@ -104,7 +114,9 @@ namespace CoreMVCAgenda.APIControllers
         [HttpDelete("{id}")]
         public IActionResult Delete(int id)
         {
-            aevent aevent = repository.Events.SingleOrDefault(l => l.ID == id);
+            string name = User.Identities.First().Claims.First(c => c.Type.ToLower() == "name").Value;
+
+            aevent aevent = repository.Events.SingleOrDefault(l => l.ID == id && (name == "" || l.user.email == name));
             if (aevent == null) {
                 return NotFound();
             }

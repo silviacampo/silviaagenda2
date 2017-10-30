@@ -17,12 +17,10 @@ namespace CoreMVCAgenda.Controllers
     [Authorize]
     public class EventsController : Controller
     {
-        //private AgendaContext context;
         private IEventRepository repository;
 
-        public EventsController( IEventRepository repo) //AgendaContext cont,
+        public EventsController( IEventRepository repo) 
         {
-            //context = cont;
             repository = repo;
         }
 

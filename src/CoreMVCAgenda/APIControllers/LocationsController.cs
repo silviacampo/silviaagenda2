@@ -15,17 +15,21 @@ namespace CoreMVCAgenda.APIControllers
     public class LocationsController : Controller
     {
                 private ILocationRepository repository;
+        private IAuthProvider authProvider;
 
-                public LocationsController(ILocationRepository repo)
+                public LocationsController(ILocationRepository repo, IAuthProvider auth)
                 {
                     repository = repo;
+                    authProvider = auth;
                 }
 
         // GET: api/locations
         [HttpGet]
         public IEnumerable<location> Get()
         {
-            location[] items = repository.Locations.OrderByDescending(e => e.ID).ToArray();
+            string name = User.Identities.First().Claims.First(c => c.Type.ToLower() == "name").Value;
+
+            location[] items = repository.Locations.Where(l => name == "" || l.user.username == name).OrderByDescending(e => e.ID).ToArray();
 
             return items;
         }
@@ -34,7 +38,9 @@ namespace CoreMVCAgenda.APIControllers
         [HttpGet("{id}", Name = "GetLocation")]
         public IActionResult Get(int id)
         {
-            location item = repository.Locations.SingleOrDefault(e => e.ID == id);
+            string name = User.Identities.First().Claims.First(c => c.Type.ToLower() == "name").Value;
+
+            location item = repository.Locations.SingleOrDefault(e => e.ID == id && (name == "" || e.user.username == name));
             if (item == null)
             {
                 return NotFound();
@@ -52,6 +58,8 @@ namespace CoreMVCAgenda.APIControllers
             {
                 return BadRequest();
             }
+            string name = User.Identities.First().Claims.First(c => c.Type.ToLower() == "name").Value;
+            item.userID = authProvider.GetUser(name).ID;
             if (ModelState.IsValid)
             {
                 if (this.repository.SaveLocation(item))
@@ -72,8 +80,9 @@ namespace CoreMVCAgenda.APIControllers
             {
                 return BadRequest();
             }
+            string name = User.Identities.First().Claims.First(c => c.Type.ToLower() == "name").Value;
 
-            location location = repository.Locations.SingleOrDefault(l => l.ID == id);
+            location location = repository.Locations.SingleOrDefault(e => e.ID == id && (name == "" || e.user.username == name));
 
             if (location == null)
             {
@@ -96,7 +105,10 @@ namespace CoreMVCAgenda.APIControllers
         [HttpDelete("{id}")]
         public IActionResult Delete(int id)
         {
-            location location = repository.Locations.SingleOrDefault(l => l.ID == id);
+            string name = User.Identities.First().Claims.First(c => c.Type.ToLower() == "name").Value;
+
+            location location = repository.Locations.SingleOrDefault(e => e.ID == id && (name == "" || e.user.username == name));
+
             if (location == null)
             {
                 return NotFound();

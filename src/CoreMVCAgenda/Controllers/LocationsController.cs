@@ -29,7 +29,7 @@ namespace CoreMVCAgenda.Controllers
         public int pageSize = 5;
         public async Task<ActionResult> Index(int page = 1)
         {
-            var allLocations = await repository.Locations.Where(l => User.Claims.First(c => c.Type == "Name").Value == "" || l.user.username == User.Claims.First().Value).OrderBy(l => l.description).ToListAsync();
+            var allLocations = await repository.Locations.Where(l => User.Claims.First(c => c.Type == "Name").Value == "" || l.user.username == User.Claims.First(c => c.Type == "Name").Value).OrderBy(l => l.description).ToListAsync();
             var items = allLocations.Skip((page - 1) * pageSize).Take(pageSize).ToList();
             ListViewModel<location> viewModel = new ListViewModel<location>
             {
