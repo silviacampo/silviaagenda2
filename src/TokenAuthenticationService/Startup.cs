@@ -54,6 +54,19 @@ namespace TokenAuthenticationService
 
             services.AddMvc();
 
+            // Register the Swagger generator, defining one or more Swagger documents
+            services.AddSwaggerGen(c =>
+            {
+                c.SwaggerDoc("v1", new Swashbuckle.AspNetCore.Swagger.Info { Title = "Agenda Token Authentication Service", Version = "v1" });
+
+                c.OperationFilter<CustomContentType>();
+
+                // Set the comments path for the Swagger JSON and UI.
+                var basePath = Microsoft.Extensions.PlatformAbstractions.PlatformServices.Default.Application.ApplicationBasePath;
+                var xmlPath = System.IO.Path.Combine(basePath, "TokenAuthenticationService.xml");
+                c.IncludeXmlComments(xmlPath);
+            });
+
             services.AddDbContext<ApplicationDbContext>(options =>
             {
                 options.UseMySql(Configuration.GetConnectionString("DefaultConnection"));
@@ -131,6 +144,15 @@ namespace TokenAuthenticationService
             // Register the OpenIddict middleware.
             //should come after the existing call to UseIdentity
             app.UseOpenIddict();
+
+            // Enable middleware to serve generated Swagger as a JSON endpoint.
+            app.UseSwagger();
+
+            // Enable middleware to serve swagger-ui (HTML, JS, CSS, etc.), specifying the Swagger JSON endpoint.
+            app.UseSwaggerUI(c =>
+            {
+                c.SwaggerEndpoint("/swagger/v1/swagger.json", "Agenda Token Authentication Service - V1");
+            });
 
             app.UseMvc(routes =>
             {

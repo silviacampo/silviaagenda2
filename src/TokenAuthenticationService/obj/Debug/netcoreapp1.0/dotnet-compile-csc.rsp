@@ -4,6 +4,7 @@
 -nowarn:CS1701
 -nowarn:CS1702
 -nowarn:CS1705
+-doc:"D:\Silvia\Repos\CoreMVCAgenda\src\TokenAuthenticationService\bin\Debug\netcoreapp1.0\TokenAuthenticationService.xml"
 -debug:full
 -nostdlib
 -nologo
@@ -83,6 +84,7 @@
 -r:"C:\Users\Silvia\.nuget\packages\Microsoft.Extensions.DependencyModel\1.1.1\lib\netstandard1.6\Microsoft.Extensions.DependencyModel.dll"
 -r:"C:\Users\Silvia\.nuget\packages\Microsoft.Extensions.FileProviders.Abstractions\1.1.1\lib\netstandard1.0\Microsoft.Extensions.FileProviders.Abstractions.dll"
 -r:"C:\Users\Silvia\.nuget\packages\Microsoft.Extensions.FileProviders.Composite\1.1.0\lib\netstandard1.0\Microsoft.Extensions.FileProviders.Composite.dll"
+-r:"C:\Users\Silvia\.nuget\packages\Microsoft.Extensions.FileProviders.Embedded\1.0.0\lib\netstandard1.0\Microsoft.Extensions.FileProviders.Embedded.dll"
 -r:"C:\Users\Silvia\.nuget\packages\Microsoft.Extensions.FileProviders.Physical\1.1.1\lib\netstandard1.3\Microsoft.Extensions.FileProviders.Physical.dll"
 -r:"C:\Users\Silvia\.nuget\packages\Microsoft.Extensions.FileSystemGlobbing\1.1.1\lib\netstandard1.3\Microsoft.Extensions.FileSystemGlobbing.dll"
 -r:"C:\Users\Silvia\.nuget\packages\Microsoft.Extensions.Globalization.CultureInfoCache\1.1.1\lib\netstandard1.1\Microsoft.Extensions.Globalization.CultureInfoCache.dll"
@@ -118,6 +120,10 @@
 -r:"C:\Users\Silvia\.nuget\packages\Pomelo.EntityFrameworkCore.MySql\1.1.0\lib\netstandard1.3\Pomelo.EntityFrameworkCore.MySql.dll"
 -r:"C:\Users\Silvia\.nuget\packages\Pomelo.JsonObject\1.1.0\lib\netstandard1.3\Pomelo.JsonObject.dll"
 -r:"C:\Users\Silvia\.nuget\packages\Remotion.Linq\2.1.1\lib\netstandard1.0\Remotion.Linq.dll"
+-r:"C:\Users\Silvia\.nuget\packages\Swashbuckle.AspNetCore\1.0.0\lib\netstandard1.6\Swashbuckle.AspNetCore.dll"
+-r:"C:\Users\Silvia\.nuget\packages\Swashbuckle.AspNetCore.Swagger\1.0.0\lib\netstandard1.6\Swashbuckle.AspNetCore.Swagger.dll"
+-r:"C:\Users\Silvia\.nuget\packages\Swashbuckle.AspNetCore.SwaggerGen\1.0.0\lib\netstandard1.6\Swashbuckle.AspNetCore.SwaggerGen.dll"
+-r:"C:\Users\Silvia\.nuget\packages\Swashbuckle.AspNetCore.SwaggerUI\1.0.0\lib\netstandard1.6\Swashbuckle.AspNetCore.SwaggerUI.dll"
 -r:"C:\Users\Silvia\.nuget\packages\System.AppContext\4.3.0\ref\netstandard1.6\System.AppContext.dll"
 -r:"C:\Users\Silvia\.nuget\packages\System.Buffers\4.3.0\lib\netstandard1.1\System.Buffers.dll"
 -r:"C:\Users\Silvia\.nuget\packages\System.Collections\4.3.0\ref\netstandard1.3\System.Collections.dll"
@@ -211,7 +217,9 @@
 -r:"C:\Users\Silvia\.nuget\packages\System.Threading.Timer\4.3.0\ref\netstandard1.2\System.Threading.Timer.dll"
 -r:"C:\Users\Silvia\.nuget\packages\System.Xml.ReaderWriter\4.3.0\ref\netstandard1.3\System.Xml.ReaderWriter.dll"
 -r:"C:\Users\Silvia\.nuget\packages\System.Xml.XDocument\4.3.0\ref\netstandard1.3\System.Xml.XDocument.dll"
+-r:"C:\Users\Silvia\.nuget\packages\System.Xml.XPath\4.0.1\ref\netstandard1.3\System.Xml.XPath.dll"
 -resource:"D:\Silvia\Repos\CoreMVCAgenda\src\TokenAuthenticationService\obj\Debug\netcoreapp1.0\TokenAuthenticationServicedotnet-compile.deps.json",TokenAuthenticationService.deps.json
+"D:\Silvia\Repos\CoreMVCAgenda\src\TokenAuthenticationService\CustomContentType.cs"
 "D:\Silvia\Repos\CoreMVCAgenda\src\TokenAuthenticationService\Program.cs"
 "D:\Silvia\Repos\CoreMVCAgenda\src\TokenAuthenticationService\Startup.cs"
 "D:\Silvia\Repos\CoreMVCAgenda\src\TokenAuthenticationService\Controllers\ConnectController.cs"

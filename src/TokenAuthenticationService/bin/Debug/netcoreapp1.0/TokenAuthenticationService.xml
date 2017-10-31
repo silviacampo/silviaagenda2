@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TokenAuthenticationService</name>
+    </assembly>
+    <members>
+        <member name="T:TokenAuthenticationService.Controllers.ConnectController">
+            <summary>
+            Controller providing api services
+            </summary>
+        </member>
+        <member name="M:TokenAuthenticationService.Controllers.ConnectController.#ctor(Microsoft.Extensions.Options.IOptions{Microsoft.AspNetCore.Builder.IdentityOptions},Microsoft.AspNetCore.Identity.SignInManager{TokenAuthenticationService.Models.ApplicationUser},Microsoft.AspNetCore.Identity.UserManager{TokenAuthenticationService.Models.ApplicationUser})">
+            <summary>
+            Controller providing api services
+            </summary>
+            <param name="identityOptions"></param>
+            <param name="signInManager"></param>
+            <param name="userManager"></param>
+        </member>
+        <member name="M:TokenAuthenticationService.Controllers.ConnectController.Token(AspNet.Security.OpenIdConnect.Primitives.OpenIdConnectRequest)">
+            <summary>
+            Token giver
+            </summary>
+            <param name="request">Request fields</param> 
+            <response code="400">If information is wrong</response> 
+        </member>
+        <member name="M:TokenAuthenticationService.Controllers.ConnectController.Register(TokenAuthenticationService.Models.RegisterViewModel)">
+            <summary>
+            Register
+            </summary>
+            <param name="model">Register fields</param> 
+            <response code="204">If it's ok</response>
+            <response code="400">If information is wrong</response> 
+        </member>
+        <member name="M:TokenAuthenticationService.Controllers.ConnectController.ChangePassword(TokenAuthenticationService.Models.ManageViewModels.ChangePasswordViewModel)">
+            <summary>
+            Change password
+            </summary>
+            <param name="model">Change password fields</param> 
+            <response code="204">If it's ok</response>
+            <response code="400">If information is wrong</response> 
+        </member>
+    </members>
+</doc>

@@ -15,6 +15,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using CoreMVCAgenda.Infrastructure.Abstract;
 using CoreMVCAgenda.Infrastructure.Concrete;
 using CoreMVCAgenda.Infrastructure;
+using Swashbuckle.AspNetCore.SwaggerGen;
 
 namespace CoreMVCApp
 {
@@ -72,7 +73,18 @@ namespace CoreMVCApp
                 {
                     options.SerializerSettings.PreserveReferencesHandling = Newtonsoft.Json.PreserveReferencesHandling.Objects;
                 });
-            ;
+            
+            // Register the Swagger generator, defining one or more Swagger documents
+            services.AddSwaggerGen(c =>
+            {
+                c.SwaggerDoc("v1", new Swashbuckle.AspNetCore.Swagger.Info { Title = "Agenda Services", Version = "v1" });
+                c.OperationFilter<AddRequiredHeaderParameter>();
+                // Set the comments path for the Swagger JSON and UI.
+                var basePath = Microsoft.Extensions.PlatformAbstractions.PlatformServices.Default.Application.ApplicationBasePath;
+                var xmlPath = System.IO.Path.Combine(basePath, "CoreMVCAgenda.xml");
+                c.IncludeXmlComments(xmlPath);
+            });
+
             services.AddMemoryCache(); // Adds a default in-memory implementation of IDistributedCache
             services.AddSession(options =>
             {
@@ -138,6 +150,15 @@ namespace CoreMVCApp
             app.UseSession();
 
             app.UseCors("CorsPolicy");
+
+            // Enable middleware to serve generated Swagger as a JSON endpoint.
+            app.UseSwagger();
+
+            // Enable middleware to serve swagger-ui (HTML, JS, CSS, etc.), specifying the Swagger JSON endpoint.
+            app.UseSwaggerUI(c =>
+            {
+                c.SwaggerEndpoint("/swagger/v1/swagger.json", "Agenda Services - V1");
+            });
 
             app.UseMvc(routes =>
             {

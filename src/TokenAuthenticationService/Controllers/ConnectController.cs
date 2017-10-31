@@ -31,12 +31,21 @@ using TokenAuthenticationService.Models.ManageViewModels;
 
 namespace TokenAuthenticationService.Controllers
 {
+    /// <summary>
+    /// Controller providing api services
+    /// </summary>
     public class ConnectController : Controller
     {
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly IOptions<IdentityOptions> _identityOptions;
 
+        /// <summary>
+        /// Controller providing api services
+        /// </summary>
+        /// <param name="identityOptions"></param>
+        /// <param name="signInManager"></param>
+        /// <param name="userManager"></param>
         public ConnectController(
     IOptions<IdentityOptions> identityOptions,
     SignInManager<ApplicationUser> signInManager,
@@ -47,7 +56,14 @@ namespace TokenAuthenticationService.Controllers
             _userManager = userManager;
         }
 
-        [HttpPost("~/auth"), Produces("application/json")]
+        /// <summary>
+        /// Token giver
+        /// </summary>
+        /// <param name="request">Request fields</param> 
+        /// <response code="400">If information is wrong</response> 
+        [HttpPost("~/auth")]
+        [Consumes("application/x-www-form-urlencoded")]
+        [Produces("application/json")]
         public async Task<IActionResult> Token(OpenIdConnectRequest request)
         {
             Debug.Assert(request.IsTokenRequest(),
@@ -138,8 +154,16 @@ namespace TokenAuthenticationService.Controllers
             return SignIn(ticket.Principal, ticket.Properties, ticket.AuthenticationScheme);
         }
 
-
-        [HttpPost("~/register"), Produces("application/json")]
+        /// <summary>
+        /// Register
+        /// </summary>
+        /// <param name="model">Register fields</param> 
+        /// <response code="204">If it's ok</response>
+        /// <response code="400">If information is wrong</response> 
+        [HttpPost("~/register")]
+        //[Produces("application/json")]
+        [ProducesResponseType(204)]
+        [ProducesResponseType(400)]
         public async Task<IActionResult> Register([FromBody]RegisterViewModel model)
         {
             if (ModelState.IsValid)
@@ -159,7 +183,16 @@ namespace TokenAuthenticationService.Controllers
             return new BadRequestObjectResult(ModelState);
         }
 
-        [HttpPost("~/changepsw"), Produces("application/json")]
+        /// <summary>
+        /// Change password
+        /// </summary>
+        /// <param name="model">Change password fields</param> 
+        /// <response code="204">If it's ok</response>
+        /// <response code="400">If information is wrong</response> 
+        [HttpPost("~/changepsw")]
+        //[Produces("application/json")]
+        [ProducesResponseType(204)]
+        [ProducesResponseType(400)]
         public async Task<IActionResult> ChangePassword([FromBody]ChangePasswordViewModel model)
         {
             if (ModelState.IsValid)
