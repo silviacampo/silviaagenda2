@@ -112,18 +112,18 @@ namespace CoreMVCAgenda.Controllers
             return View(location);
         }
 
-        //
-        // GET: /Locations/Delete/5
+        ////
+        //// GET: /Locations/Delete/5
 
-        public PartialViewResult Delete(int id = 0)
-        {
-            location location = repository.Locations.Single(l => l.ID == id);
-            if (location == null)
-            {
-                //return HttpNotFound();
-            }
-            return PartialView(location);
-        }
+        //public PartialViewResult Delete(int id = 0)
+        //{
+        //    location location = repository.Locations.Single(l => l.ID == id);
+        //    if (location == null)
+        //    {
+        //        //return HttpNotFound();
+        //    }
+        //    return PartialView(location);
+        //}
 
         //
         // POST: /Locations/Delete/5
@@ -136,7 +136,7 @@ namespace CoreMVCAgenda.Controllers
         //    return RedirectToAction("Index");
         //}
 
-        [HttpPost, ActionName("Delete")]
+        [HttpPost, ActionName("DeleteAJAX")]
         [ValidateAntiForgeryToken]
         public JsonResult DeleteConfirmed(int id)
         {
@@ -171,9 +171,9 @@ namespace CoreMVCAgenda.Controllers
             }
         }
 
-        public JsonResult Get(string term = "")
+        public JsonResult GetAJAX(string term = "")
         {
-            term = term.ToLower();
+            dterm = term.ToLower();
             var allLocations = repository.Locations.ToList();
             var selectedLocations = allLocations.Where(l => l.description.ToLower().Contains(term) || l.city.ToLower().Contains(term) || (!string.IsNullOrEmpty(l.address) && l.address.ToLower().Contains(term))).ToList();
             var selectedValues = selectedLocations.Select(l => new { label = l.label, id = l.ID });

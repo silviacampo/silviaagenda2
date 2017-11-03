@@ -10,14 +10,14 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 
 namespace CoreMVCAgenda.APIControllers
 {
-    [Route("api/[controller]")]
+    [Route("[controller]")]
     [Authorize(ActiveAuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
-    public class LocationsController : Controller
+    public class APILocationsController : Controller
     {
                 private ILocationRepository repository;
         private IAuthProvider authProvider;
 
-                public LocationsController(ILocationRepository repo, IAuthProvider auth)
+                public APILocationsController(ILocationRepository repo, IAuthProvider auth)
                 {
                     repository = repo;
                     authProvider = auth;

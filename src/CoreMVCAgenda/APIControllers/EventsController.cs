@@ -18,14 +18,14 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 
 namespace CoreMVCAgenda.APIControllers
 {
-    [Route("api/[controller]")]
+    [Route("[controller]")]
     [Authorize(ActiveAuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
-    public class EventsController : Controller
+    public class APIEventsController : Controller
     {
         private IEventRepository repository;
         private IAuthProvider authProvider;
 
-        public EventsController(IEventRepository repo, IAuthProvider auth)
+        public APIEventsController(IEventRepository repo, IAuthProvider auth)
         {
             repository = repo;
             authProvider = auth;

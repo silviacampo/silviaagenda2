@@ -84,7 +84,7 @@ else
                         |
                         <a asp-controller="Events" asp-action="Edit" asp-route-id="@item.ID"> <i class="fa fa-pencil" alt="@Events.editLink"></i></a>
                         |
-                        <a asp-controller="Events" asp-action="Delete" asp-route-id="@item.ID" class="deleteLink"> <i class="fa fa-trash-o" alt="@Events.deleteLink"></i></a>
+                        <a asp-controller="Events" asp-action="DeleteAJAX" asp-route-id="@item.ID" class="deleteLink"> <i class="fa fa-trash-o" alt="@Events.deleteLink"></i></a>
                     </div>
                 </div>
                 <div class="row">

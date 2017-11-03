@@ -204,7 +204,7 @@ namespace CoreMVCAgenda.Controllers
         //    }
         //}
 
-        [HttpPost, ActionName("Delete")]
+        [HttpPost, ActionName("DeleteAJAX")]
         [ValidateAntiForgeryToken]
         public JsonResult DeleteConfirmed(int id)
         {

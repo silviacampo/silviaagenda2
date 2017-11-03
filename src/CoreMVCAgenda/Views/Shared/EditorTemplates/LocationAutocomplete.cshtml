@@ -1,6 +1,6 @@
 ﻿@model int?
 @{
-    String getUrl = Url.RouteUrl(new { Controller = "Locations", Action = "get" });
+    String getUrl = Url.RouteUrl(new { Controller = "Locations", Action = "getAJAX" });
 }
 <input id="autocomplete">
 @Html.HiddenFor(m => m, new { @class = "locationautocomplete" })
