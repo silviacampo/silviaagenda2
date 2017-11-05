@@ -18,7 +18,7 @@ namespace CoreMVCAgenda.Domain.Entities
         public string description { get; set; }
 
         [Display(Name = "locationAddress", ResourceType = typeof(Locations))]
-        [Remote("IsCityCountryAvailable", "Locations", AdditionalFields = "city, country, user_id, id")]
+        [Remote("IsCityCountryAvailable", "Locations", AdditionalFields = "city, country, userID, ID")]
         public string address { get; set; }
 
         [Display(Name = "locationPostalcode", ResourceType = typeof(Locations))]
@@ -27,13 +27,13 @@ namespace CoreMVCAgenda.Domain.Entities
         [Display(Name = "locationCity", ResourceType = typeof(Locations))]
         [Required(ErrorMessageResourceName = "locationCityRequiredMsg", ErrorMessageResourceType = typeof(Locations))]
         [StringLength(20, ErrorMessageResourceName = "locationCityMaxLengthMsg", ErrorMessageResourceType = typeof(Locations))]
-        [Remote("IsCityCountryAvailable", "Locations", AdditionalFields = "address, country, user_id, id")]
+        [Remote("IsCityCountryAvailable", "Locations", AdditionalFields = "address, country, userID, ID")]
         public string city { get; set; }
 
         [Display(Name = "locationCountry", ResourceType = typeof(Locations))]
         [Required(ErrorMessageResourceName = "locationCountryRequiredMsg", ErrorMessageResourceType = typeof(Locations))]
         [StringLength(20, ErrorMessageResourceName = "locationCountryMaxLengthMsg", ErrorMessageResourceType = typeof(Locations))]
-        [Remote("IsCityCountryAvailable", "Locations", AdditionalFields = "address, city, user_id, id")]
+        [Remote("IsCityCountryAvailable", "Locations", AdditionalFields = "address, city, userID, ID")]
         public string country { get; set; }
 
         [Display(Name = "locationTimezone", ResourceType = typeof(Locations))]

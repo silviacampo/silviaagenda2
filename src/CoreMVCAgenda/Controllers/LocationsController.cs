@@ -158,9 +158,9 @@ namespace CoreMVCAgenda.Controllers
             base.Dispose(disposing);
         }
 
-        public JsonResult IsCityCountryAvailable(string address, string city, string country, int user_id, int id = 0)
+        public JsonResult IsCityCountryAvailable(string address, string city, string country, int userID, int id = 0)
         {
-            if (!repository.Locations.Any(l => l.address == address && l.city == city && l.country == country && l.userID == user_id && l.ID != id))
+            if (!repository.Locations.Any(l => l.address == address && l.city == city && l.country == country && l.userID == userID && l.ID != id))
             {
                 return Json(true);
             }
