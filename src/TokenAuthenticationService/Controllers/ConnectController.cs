@@ -39,6 +39,7 @@ namespace TokenAuthenticationService.Controllers
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly IOptions<IdentityOptions> _identityOptions;
+        private readonly TokenDomainOptions _domainOptions;
 
         /// <summary>
         /// Controller providing api services
@@ -49,11 +50,13 @@ namespace TokenAuthenticationService.Controllers
         public ConnectController(
     IOptions<IdentityOptions> identityOptions,
     SignInManager<ApplicationUser> signInManager,
-    UserManager<ApplicationUser> userManager)
+    UserManager<ApplicationUser> userManager,
+    IOptions<TokenDomainOptions> domainOptions)
         {
             _identityOptions = identityOptions;
             _signInManager = signInManager;
             _userManager = userManager;
+            _domainOptions = domainOptions.Value;
         }
 
         /// <summary>
@@ -147,7 +150,7 @@ namespace TokenAuthenticationService.Controllers
         OpenIddictConstants.Scopes.Roles
     }.Intersect(request.GetScopes());
 
-            ticket.SetResources("http://localhost:8087/agenda"); //application server
+            ticket.SetResources(_domainOptions.Consumer); //application server
             ticket.SetScopes(scope);
 
             // Sign in the user

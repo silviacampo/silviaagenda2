@@ -52,6 +52,9 @@ namespace TokenAuthenticationService
                 .AddEntityFrameworkStores<ApplicationDbContext>()
                 .AddDefaultTokenProviders();
 
+            // Configure using a sub-section of the appsettings.json file.
+            services.Configure<TokenDomainOptions>(Configuration.GetSection("TokenDomain"));
+
             services.AddMvc();
 
             // Register the Swagger generator, defining one or more Swagger documents
@@ -151,7 +154,7 @@ namespace TokenAuthenticationService
             // Enable middleware to serve swagger-ui (HTML, JS, CSS, etc.), specifying the Swagger JSON endpoint.
             app.UseSwaggerUI(c =>
             {
-                c.SwaggerEndpoint("/swagger/v1/swagger.json", "Agenda Token Authentication Service - V1");
+                c.SwaggerEndpoint("/tokena/swagger/v1/swagger.json", "Agenda Token Authentication Service - V1");
             });
 
             app.UseMvc(routes =>

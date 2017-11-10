@@ -8,18 +8,22 @@ using Microsoft.AspNetCore.Http;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using CoreMVCAgenda.Domain.Entities;
+using Microsoft.Extensions.Options;
 
 namespace CoreMVCAgenda.Infrastructure.Concrete
 {
     public class TokenProvider : ITokenProvider
     {
         private HttpClient client;
-        public TokenProvider()
+
+        
+
+        public TokenProvider(IOptions<TokenDomainOptions> domainOptions)
         {
             client = new HttpClient();
             //para fiddler:
-            //client.BaseAddress = new Uri("http://localhost.fiddler:8086");
-            client.BaseAddress = new Uri("http://localhost:8086");
+            //client.BaseAddress = new Uri("http://localhost.fiddler:8086");            
+            client.BaseAddress = new Uri(domainOptions.Value.Issuer);
         }
 
         public void ChangePassword(string oldpassword, user model)

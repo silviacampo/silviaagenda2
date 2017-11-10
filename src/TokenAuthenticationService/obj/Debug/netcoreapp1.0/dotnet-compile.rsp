@@ -226,6 +226,7 @@
 D:\Silvia\Repos\CoreMVCAgenda\src\TokenAuthenticationService\CustomContentType.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\TokenAuthenticationService\Program.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\TokenAuthenticationService\Startup.cs
+D:\Silvia\Repos\CoreMVCAgenda\src\TokenAuthenticationService\TokenDomainOptions.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\TokenAuthenticationService\Controllers\ConnectController.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\TokenAuthenticationService\Data\ApplicationDBContext.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\TokenAuthenticationService\Migrations\20171029013304_one.cs

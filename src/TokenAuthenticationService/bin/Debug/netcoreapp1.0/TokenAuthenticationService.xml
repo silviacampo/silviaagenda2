@@ -9,7 +9,7 @@
             Controller providing api services
             </summary>
         </member>
-        <member name="M:TokenAuthenticationService.Controllers.ConnectController.#ctor(Microsoft.Extensions.Options.IOptions{Microsoft.AspNetCore.Builder.IdentityOptions},Microsoft.AspNetCore.Identity.SignInManager{TokenAuthenticationService.Models.ApplicationUser},Microsoft.AspNetCore.Identity.UserManager{TokenAuthenticationService.Models.ApplicationUser})">
+        <member name="M:TokenAuthenticationService.Controllers.ConnectController.#ctor(Microsoft.Extensions.Options.IOptions{Microsoft.AspNetCore.Builder.IdentityOptions},Microsoft.AspNetCore.Identity.SignInManager{TokenAuthenticationService.Models.ApplicationUser},Microsoft.AspNetCore.Identity.UserManager{TokenAuthenticationService.Models.ApplicationUser},Microsoft.Extensions.Options.IOptions{TokenAuthenticationService.TokenDomainOptions})">
             <summary>
             Controller providing api services
             </summary>

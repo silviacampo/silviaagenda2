@@ -68,6 +68,10 @@ namespace CoreMVCApp
                               .AllowCredentials());
             });
 
+            // Configure using a sub-section of the appsettings.json file.
+            services.Configure<TokenDomainOptions>(Configuration.GetSection("TokenDomain"));
+
+
             services.AddMvc()
                 .AddJsonOptions(options =>
                 {
@@ -140,8 +144,8 @@ namespace CoreMVCApp
 
             app.UseJwtBearerAuthentication(new JwtBearerOptions()
             {
-                Audience = "http://localhost:8087/agenda", //this server
-                Authority = "http://localhost:8086/tokena", //authentication server
+                Audience = Configuration.GetSection("TokenDomain:Consumer").Value, //this server
+                Authority = Configuration.GetSection("TokenDomain:Issuer").Value, //authentication server
                 AutomaticAuthenticate = false,
                 RequireHttpsMetadata = false
             });
@@ -157,7 +161,7 @@ namespace CoreMVCApp
             // Enable middleware to serve swagger-ui (HTML, JS, CSS, etc.), specifying the Swagger JSON endpoint.
             app.UseSwaggerUI(c =>
             {
-                c.SwaggerEndpoint("/swagger/v1/swagger.json", "Agenda Services - V1");
+                c.SwaggerEndpoint("/agenda/swagger/v1/swagger.json", "Agenda Services - V1");
             });
 
             app.UseMvc(routes =>

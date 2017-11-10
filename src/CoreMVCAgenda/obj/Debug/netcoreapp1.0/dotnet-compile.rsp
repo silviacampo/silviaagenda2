@@ -254,6 +254,7 @@ D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Controllers\LocationsController.
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Controllers\UsersController.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Infrastructure\AddRequiredHeaderParameter.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Infrastructure\AgendaContext.cs
+D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Infrastructure\TokenDomainOptions.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Infrastructure\Abstract\IAuthProvider.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Infrastructure\Abstract\ICommentRepository.cs
 D:\Silvia\Repos\CoreMVCAgenda\src\CoreMVCAgenda\Infrastructure\Abstract\IEventRepository.cs
