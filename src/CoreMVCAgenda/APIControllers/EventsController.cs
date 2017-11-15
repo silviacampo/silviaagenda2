@@ -49,7 +49,7 @@ namespace CoreMVCAgenda.APIControllers
             if (passed) {
                 var list = repository.Events.Where(e => (name == "" || e.user.email == name) && e.startTime < DateTime.Now).OrderByDescending(e => e.startTime);
 
-                items = list.Skip((Math.Abs(page) -1) * pagesize).Take(pagesize).Reverse().ToArray();
+                items = list.Skip((Math.Abs(page) -1) * pagesize).Take(pagesize).ToArray();
             }
             else {
                 var list = repository.Events.Where(e => (name == "" || e.user.email == name) && e.startTime >= DateTime.Now).OrderBy(e => e.startTime);
