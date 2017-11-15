@@ -102,7 +102,7 @@ namespace TokenAuthenticationService
                 var jwtSigningCert = new X509Certificate2("AuthCertificate.pfx", "123456");
                 options.AddSigningCertificate(jwtSigningCert);
                 //options.AddEphemeralSigningKey();
-                options.SetAccessTokenLifetime(new TimeSpan(24, 0, 0));
+                options.SetAccessTokenLifetime(new TimeSpan(24, 0, 0)); //24h
             });
 
             services.Configure<IdentityOptions>(options =>

@@ -15,6 +15,7 @@ using CoreMVCAgenda.Domain.Entities;
 using CoreMVCAgenda.Infrastructure.Abstract;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using System;
 
 namespace CoreMVCAgenda.APIControllers
 {
@@ -33,12 +34,28 @@ namespace CoreMVCAgenda.APIControllers
 
         // GET: api/events
         [HttpGet]
-        public IEnumerable<aevent> Get()
+        public IEnumerable<aevent> Get([FromQuery]string noPage = "0")
         {
+            int page = int.Parse(noPage);
+
             string name = User.Identities.First().Claims.First(c => c.Type.ToLower() == "name").Value;
 
-            aevent[] items = repository.Events.Where(e => name == "" || e.user.email == name).OrderByDescending(e => e.startTime).ToArray();
+            bool passed = page < 0;            
 
+            aevent[] items;
+
+            int pagesize = 10;
+
+            if (passed) {
+                var list = repository.Events.Where(e => (name == "" || e.user.email == name) && e.startTime < DateTime.Now).OrderByDescending(e => e.startTime);
+
+                items = list.Skip((Math.Abs(page) -1) * pagesize).Take(pagesize).Reverse().ToArray();
+            }
+            else {
+                var list = repository.Events.Where(e => (name == "" || e.user.email == name) && e.startTime >= DateTime.Now).OrderBy(e => e.startTime);
+
+                items = list.Skip(page * pagesize).Take(pagesize).ToArray();
+            }            
             return items;
         }
 
@@ -51,7 +68,7 @@ namespace CoreMVCAgenda.APIControllers
             aevent item = repository.Events.SingleOrDefault(e => e.ID == id && (name == "" || e.user.email == name));
             if (item == null)
             {
-                return NotFound();
+                return NotFound(new { message = "Event not found" });
             }
             return new ObjectResult(item);
         }
@@ -95,7 +112,7 @@ namespace CoreMVCAgenda.APIControllers
 
             if (aevent == null)
             {
-                return NotFound();
+                return NotFound(new { message = "Event not found" });
             }
 
             aevent.CopyFrom(item);
@@ -118,7 +135,7 @@ namespace CoreMVCAgenda.APIControllers
 
             aevent aevent = repository.Events.SingleOrDefault(l => l.ID == id && (name == "" || l.user.email == name));
             if (aevent == null) {
-                return NotFound();
+                return NotFound(new { message = "Event not found" });
             }
             repository.DeleteEvent(aevent);
             return new NoContentResult();

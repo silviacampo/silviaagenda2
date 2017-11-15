@@ -16,6 +16,8 @@ using CoreMVCAgenda.Infrastructure.Abstract;
 using CoreMVCAgenda.Infrastructure.Concrete;
 using CoreMVCAgenda.Infrastructure;
 using Swashbuckle.AspNetCore.SwaggerGen;
+using Microsoft.AspNetCore.Diagnostics;
+using Newtonsoft.Json;
 
 namespace CoreMVCApp
 {
@@ -120,7 +122,30 @@ namespace CoreMVCApp
             }
             else
             {
+                //execute from bottom to top
                 app.UseExceptionHandler("/Home/Error");
+                app.UseExceptionHandler(handler =>
+                {
+                    handler.Run(async context =>
+                    {
+                        var exception = context.Features.Get<IExceptionHandlerFeature>().Error;
+
+                        if (context.Request.Path.StartsWithSegments("/APIEvents") || context.Request.Path.StartsWithSegments("/APILocations"))
+                        {
+                            context.Response.ContentType = "application/json";
+                            var response = new
+                            {
+                                Error = exception.Message
+                            };
+                            await context.Response.WriteAsync(JsonConvert.SerializeObject(response));
+                        }
+                        else
+                        {
+                            // lose the stack trace, otherwise you could rewrap it in another exception
+                            throw exception;
+                        }
+                    });
+                });
             }
 
             app.UseApplicationInsightsExceptionTelemetry();
