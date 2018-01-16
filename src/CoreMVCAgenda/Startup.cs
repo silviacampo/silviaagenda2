@@ -8,14 +8,10 @@ using Microsoft.Extensions.Logging;
 
 using MySQL.Data.EntityFrameworkCore.Extensions;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.FileProviders;
-using System.IO;
-using System;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using CoreMVCAgenda.Infrastructure.Abstract;
 using CoreMVCAgenda.Infrastructure.Concrete;
 using CoreMVCAgenda.Infrastructure;
-using Swashbuckle.AspNetCore.SwaggerGen;
 using Microsoft.AspNetCore.Diagnostics;
 using Newtonsoft.Json;
 

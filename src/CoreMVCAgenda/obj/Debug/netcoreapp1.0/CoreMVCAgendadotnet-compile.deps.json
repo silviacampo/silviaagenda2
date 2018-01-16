@@ -1,7 +1,7 @@
 {
   "runtimeTarget": {
     "name": ".NETCoreApp,Version=v1.0/",
-    "signature": "1ca45bcbe62752d0e79cd7ff53ccbec5641e8b86"
+    "signature": "1621d0e85eb940e73995c166fe1f344bd3f2d001"
   },
   "compilationOptions": {
     "defines": [
@@ -40,8 +40,8 @@
           "Microsoft.Extensions.Options.ConfigurationExtensions": "1.0.0",
           "Microsoft.NETCore.App": "1.0.1",
           "Microsoft.VisualStudio.Web.BrowserLink.Loader": "14.0.0",
-          "MySql.Data.Core": "7.0.4-IR-191",
-          "MySql.Data.EntityFrameworkCore": "7.0.4-ir-191",
+          "MySql.Data": "7.0.5-ir21",
+          "MySql.Data.EntityFrameworkCore": "7.0.5-ir21",
           "System.IdentityModel.Tokens.Jwt": "5.0.0",
           "Microsoft.AspNetCore.Session": "1.0.0",
           "Microsoft.AspNetCore.Authentication.JwtBearer": "1.0.3",
@@ -52,7 +52,7 @@
           "CoreMVCAgenda.dll": {}
         }
       },
-      "Google.Protobuf/3.0.0-beta4": {
+      "Google.Protobuf/3.0.0": {
         "dependencies": {
           "System.Collections": "4.3.0",
           "System.Diagnostics.Debug": "4.3.0",
@@ -1422,11 +1422,10 @@
           "ref/netstandard1.3/Microsoft.Win32.Registry.dll": {}
         }
       },
-      "MySql.Data.Core/7.0.4-IR-191": {
+      "MySql.Data/7.0.5-ir21": {
         "dependencies": {
-          "Google.Protobuf": "3.0.0-beta4",
+          "Google.Protobuf": "3.0.0",
           "Microsoft.Extensions.Configuration.Json": "1.0.0",
-          "NETStandard.Library": "1.6.1",
           "System.Collections.NonGeneric": "4.3.0",
           "System.ComponentModel": "4.3.0",
           "System.ComponentModel.Annotations": "4.3.0",
@@ -1446,21 +1445,29 @@
           "System.Net.Sockets": "4.3.0",
           "System.Reflection": "4.3.0",
           "System.Reflection.TypeExtensions": "4.3.0",
+          "System.Resources.ResourceManager": "4.3.0",
+          "System.Runtime.InteropServices.RuntimeInformation": "4.3.0",
           "System.Security.Principal.Windows": "4.3.0-preview1-24530-04",
           "System.Text.Encoding.CodePages": "4.0.1",
           "System.Threading.ThreadPool": "4.0.10",
           "System.Threading.Timer": "4.3.0"
         },
         "compile": {
-          "lib/netstandard1.6/MySql.Data.Core.dll": {}
+          "lib/netstandard1.6/MySql.Data.dll": {}
         }
       },
-      "MySql.Data.EntityFrameworkCore/7.0.4-ir-191": {
+      "MySql.Data.EntityFrameworkCore/7.0.5-ir21": {
         "dependencies": {
           "Microsoft.EntityFrameworkCore": "1.1.0",
           "Microsoft.EntityFrameworkCore.Relational": "1.1.0",
-          "MySql.Data.Core": "7.0.4-IR-191",
-          "NETStandard.Library": "1.6.1"
+          "Microsoft.Extensions.Caching.Memory": "1.1.0",
+          "Microsoft.Extensions.DependencyInjection": "1.1.0",
+          "Microsoft.Extensions.Logging": "1.1.0",
+          "MySql.Data": "7.0.5-ir21",
+          "NETStandard.Library": "1.6.1",
+          "Remotion.Linq": "2.1.1",
+          "System.Collections.Immutable": "1.3.0",
+          "System.Interactive.Async": "3.0.0"
         },
         "compile": {
           "lib/netstandard1.6/MySql.Data.EntityFrameworkCore.dll": {}
@@ -3366,8 +3373,8 @@
           "Microsoft.Extensions.Options.ConfigurationExtensions": "1.0.0",
           "Microsoft.NETCore.App": "1.0.1",
           "Microsoft.VisualStudio.Web.BrowserLink.Loader": "14.0.0",
-          "MySql.Data.Core": "7.0.4-IR-191",
-          "MySql.Data.EntityFrameworkCore": "7.0.4-ir-191",
+          "MySql.Data": "7.0.5-ir21",
+          "MySql.Data.EntityFrameworkCore": "7.0.5-ir21",
           "System.IdentityModel.Tokens.Jwt": "5.0.0",
           "Microsoft.AspNetCore.Session": "1.0.0",
           "Microsoft.AspNetCore.Authentication.JwtBearer": "1.0.3",
@@ -3378,7 +3385,7 @@
           "CoreMVCAgenda.dll": {}
         }
       },
-      "Google.Protobuf/3.0.0-beta4": {
+      "Google.Protobuf/3.0.0": {
         "dependencies": {
           "System.Collections": "4.3.0",
           "System.Diagnostics.Debug": "4.3.0",
@@ -4745,11 +4752,10 @@
           "System.Runtime.InteropServices": "4.3.0"
         }
       },
-      "MySql.Data.Core/7.0.4-IR-191": {
+      "MySql.Data/7.0.5-ir21": {
         "dependencies": {
-          "Google.Protobuf": "3.0.0-beta4",
+          "Google.Protobuf": "3.0.0",
           "Microsoft.Extensions.Configuration.Json": "1.0.0",
-          "NETStandard.Library": "1.6.1",
           "System.Collections.NonGeneric": "4.3.0",
           "System.ComponentModel": "4.3.0",
           "System.ComponentModel.Annotations": "4.3.0",
@@ -4769,21 +4775,29 @@
           "System.Net.Sockets": "4.3.0",
           "System.Reflection": "4.3.0",
           "System.Reflection.TypeExtensions": "4.3.0",
+          "System.Resources.ResourceManager": "4.3.0",
+          "System.Runtime.InteropServices.RuntimeInformation": "4.3.0",
           "System.Security.Principal.Windows": "4.3.0-preview1-24530-04",
           "System.Text.Encoding.CodePages": "4.0.1",
           "System.Threading.ThreadPool": "4.0.10",
           "System.Threading.Timer": "4.3.0"
         },
         "runtime": {
-          "lib/netstandard1.6/MySql.Data.Core.dll": {}
+          "lib/netstandard1.6/MySql.Data.dll": {}
         }
       },
-      "MySql.Data.EntityFrameworkCore/7.0.4-ir-191": {
+      "MySql.Data.EntityFrameworkCore/7.0.5-ir21": {
         "dependencies": {
           "Microsoft.EntityFrameworkCore": "1.1.0",
           "Microsoft.EntityFrameworkCore.Relational": "1.1.0",
-          "MySql.Data.Core": "7.0.4-IR-191",
-          "NETStandard.Library": "1.6.1"
+          "Microsoft.Extensions.Caching.Memory": "1.1.0",
+          "Microsoft.Extensions.DependencyInjection": "1.1.0",
+          "Microsoft.Extensions.Logging": "1.1.0",
+          "MySql.Data": "7.0.5-ir21",
+          "NETStandard.Library": "1.6.1",
+          "Remotion.Linq": "2.1.1",
+          "System.Collections.Immutable": "1.3.0",
+          "System.Interactive.Async": "3.0.0"
         },
         "runtime": {
           "lib/netstandard1.6/MySql.Data.EntityFrameworkCore.dll": {}
@@ -6553,10 +6567,10 @@
       "serviceable": false,
       "sha512": ""
     },
-    "Google.Protobuf/3.0.0-beta4": {
+    "Google.Protobuf/3.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-uBij/IkxC5L5Rla0xoRQTk+kPb4SkgOkbelsJcBMl6p0GsJ75h6S9zf6LsoOfh4bWRPlrK7eUHKpAKul0P6omQ=="
+      "sha512": "sha512-l5CH4IoWys8hIQR53F+nM3RpFOX12Jj9iXVOh30ejoz0TRHApzvAHc+5T5mGnMWa/vCVfYFZkhqStn+IuK8+5g=="
     },
     "Libuv/1.9.0": {
       "type": "package",
@@ -7133,15 +7147,15 @@
       "serviceable": true,
       "sha512": "sha512-CrSSvGp53YHl38XOJl8Dvtnus1yq+dP0V01BO8Y+LNzlJZuGsuHbyftD5noA1p0ZBBJpnarmaEjmOaQg/uenDg=="
     },
-    "MySql.Data.Core/7.0.4-IR-191": {
+    "MySql.Data/7.0.5-ir21": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-pVCkGOAqfUXl8Spf96vOSN8N+lweEyj0S4+YJJGj/8YCF8QocwmgeSdYRXG35rO7Pz1qQZlO0dlRYoTWwU5K0g=="
+      "sha512": "sha512-RmuyX4h63+3SOKegc2u6sXWsTNaI4PkHWTREjnLiHHe28CV0fxiJTFz4uzEGMdWCvL0KE5jPlnzGPo3hCV3c5g=="
     },
-    "MySql.Data.EntityFrameworkCore/7.0.4-ir-191": {
+    "MySql.Data.EntityFrameworkCore/7.0.5-ir21": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-jgt3g7u+sAQV6uVqy0TVZFTrrLJTju6qoE+DCne9pOOgl+NDrz/s5iy45GNCHyCGO5Dn5vWtOwCG0RdpKG0gTA=="
+      "sha512": "sha512-vNf0yNicyaVpzUGxWFkoIBIS+Sxor0KB6qkoCXthoqBq5UpxLTcWfDr47fUrKt/95bc9bQyWcq6CsUAFk0J+yQ=="
     },
     "NETStandard.Library/1.6.1": {
       "type": "package",

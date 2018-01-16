@@ -72,7 +72,7 @@
           "lib/netstandard1.3/CryptoHelper.dll": {}
         }
       },
-      "Google.Protobuf/3.0.0-beta4": {
+      "Google.Protobuf/3.0.0": {
         "type": "package",
         "dependencies": {
           "System.Collections": "4.0.11",
@@ -1785,12 +1785,11 @@
           }
         }
       },
-      "MySql.Data.core/7.0.4-IR-191": {
+      "MySql.Data/7.0.5-ir21": {
         "type": "package",
         "dependencies": {
-          "Google.Protobuf": "3.0.0-beta4",
+          "Google.Protobuf": "3.0.0",
           "Microsoft.Extensions.Configuration.Json": "1.0.0",
-          "NETStandard.Library": "1.6.0",
           "System.Collections.NonGeneric": "4.0.1",
           "System.ComponentModel": "4.0.1",
           "System.ComponentModel.Annotations": "4.1.0",
@@ -1810,16 +1809,18 @@
           "System.Net.Sockets": "4.1.0",
           "System.Reflection": "4.1.0",
           "System.Reflection.TypeExtensions": "4.1.0",
+          "System.Resources.ResourceManager": "4.0.1",
+          "System.Runtime.InteropServices.RuntimeInformation": "4.0.0",
           "System.Security.Principal.Windows": "4.0.0",
           "System.Text.Encoding.CodePages": "4.0.1",
           "System.Threading.ThreadPool": "4.0.10",
           "System.Threading.Timer": "4.0.1"
         },
         "compile": {
-          "lib/netstandard1.6/MySql.Data.Core.dll": {}
+          "lib/netstandard1.6/MySql.Data.dll": {}
         },
         "runtime": {
-          "lib/netstandard1.6/MySql.Data.Core.dll": {}
+          "lib/netstandard1.6/MySql.Data.dll": {}
         }
       },
       "MySqlConnector/0.7.3": {
@@ -4494,12 +4495,12 @@
         "lib/netstandard1.3/CryptoHelper.xml"
       ]
     },
-    "Google.Protobuf/3.0.0-beta4": {
-      "sha512": "uBij/IkxC5L5Rla0xoRQTk+kPb4SkgOkbelsJcBMl6p0GsJ75h6S9zf6LsoOfh4bWRPlrK7eUHKpAKul0P6omQ==",
+    "Google.Protobuf/3.0.0": {
+      "sha512": "l5CH4IoWys8hIQR53F+nM3RpFOX12Jj9iXVOh30ejoz0TRHApzvAHc+5T5mGnMWa/vCVfYFZkhqStn+IuK8+5g==",
       "type": "package",
-      "path": "Google.Protobuf/3.0.0-beta4",
+      "path": "Google.Protobuf/3.0.0",
       "files": [
-        "Google.Protobuf.3.0.0-beta4.nupkg.sha512",
+        "Google.Protobuf.3.0.0.nupkg.sha512",
         "Google.Protobuf.nuspec",
         "lib/net45/Google.Protobuf.dll",
         "lib/net45/Google.Protobuf.xml",
@@ -5963,16 +5964,19 @@
         "runtimes/win/lib/netstandard1.3/Microsoft.Win32.Registry.dll"
       ]
     },
-    "MySql.Data.core/7.0.4-IR-191": {
-      "sha512": "pVCkGOAqfUXl8Spf96vOSN8N+lweEyj0S4+YJJGj/8YCF8QocwmgeSdYRXG35rO7Pz1qQZlO0dlRYoTWwU5K0g==",
+    "MySql.Data/7.0.5-ir21": {
+      "sha512": "RmuyX4h63+3SOKegc2u6sXWsTNaI4PkHWTREjnLiHHe28CV0fxiJTFz4uzEGMdWCvL0KE5jPlnzGPo3hCV3c5g==",
       "type": "package",
-      "path": "MySql.Data.core/7.0.4-IR-191",
+      "path": "MySql.Data/7.0.5-ir21",
       "files": [
         "Content/ReleaseNotes.txt",
-        "MySql.Data.Core.7.0.4-IR-191.nupkg.sha512",
-        "MySql.Data.Core.nuspec",
+        "MySql.Data.7.0.5-ir21.nupkg.sha512",
+        "MySql.Data.nuspec",
         "README",
-        "lib/netstandard1.6/MySql.Data.Core.dll"
+        "lib/net451/MySql.Data.dll",
+        "lib/net451/MySql.Data.xml",
+        "lib/netstandard1.6/MySql.Data.dll",
+        "lib/netstandard1.6/MySql.Data.xml"
       ]
     },
     "MySqlConnector/0.7.3": {
@@ -11239,7 +11243,7 @@
       "Microsoft.Extensions.Logging.Console >= 1.0.0",
       "Microsoft.NETCore.App >= 1.0.1",
       "Microsoft.VisualStudio.Web.BrowserLink >= 1.1.2",
-      "MySql.Data.core >= 7.0.4-IR-191",
+      "MySql.Data >= 7.0.5-IR21",
       "OpenIddict >= 1.0.0-rc1-final",
       "OpenIddict.EntityFrameworkCore >= 1.0.0-rc1-final",
       "OpenIddict.Mvc >= 1.0.0-rc1-final",

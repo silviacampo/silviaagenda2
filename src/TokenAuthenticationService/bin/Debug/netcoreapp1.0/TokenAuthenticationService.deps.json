@@ -1,7 +1,7 @@
 {
   "runtimeTarget": {
     "name": ".NETCoreApp,Version=v1.0",
-    "signature": "3120b76ba11f7f43891316cdc0b1fa58452bde82"
+    "signature": "f2534884588672eea7b7b5ae15dbd92be3a3328c"
   },
   "compilationOptions": {
     "defines": [
@@ -32,7 +32,7 @@
           "OpenIddict.EntityFrameworkCore": "1.0.0-rc1-final",
           "Pomelo.EntityFrameworkCore.MySql": "1.1.0",
           "AspNet.Security.OAuth.Validation": "1.0.0",
-          "MySql.Data.core": "7.0.4-IR-191",
+          "MySql.Data": "7.0.5-ir21",
           "Microsoft.VisualStudio.Web.BrowserLink": "1.1.2",
           "microsoft.extensions.logging.debug": "1.1.2",
           "microsoft.aspnetcore.diagnostics.entityframeworkcore": "1.1.2",
@@ -112,7 +112,7 @@
           "lib/netstandard1.3/CryptoHelper.dll": {}
         }
       },
-      "Google.Protobuf/3.0.0-beta4": {
+      "Google.Protobuf/3.0.0": {
         "dependencies": {
           "System.Collections": "4.3.0",
           "System.Diagnostics.Debug": "4.3.0",
@@ -1493,11 +1493,10 @@
           "ref/netstandard1.3/Microsoft.Win32.Registry.dll": {}
         }
       },
-      "MySql.Data.core/7.0.4-IR-191": {
+      "MySql.Data/7.0.5-ir21": {
         "dependencies": {
-          "Google.Protobuf": "3.0.0-beta4",
+          "Google.Protobuf": "3.0.0",
           "Microsoft.Extensions.Configuration.Json": "1.1.2",
-          "NETStandard.Library": "1.6.1",
           "System.Collections.NonGeneric": "4.3.0",
           "System.ComponentModel": "4.3.0",
           "System.ComponentModel.Annotations": "4.3.0",
@@ -1517,16 +1516,18 @@
           "System.Net.Sockets": "4.3.0",
           "System.Reflection": "4.3.0",
           "System.Reflection.TypeExtensions": "4.3.0",
+          "System.Resources.ResourceManager": "4.3.0",
+          "System.Runtime.InteropServices.RuntimeInformation": "4.3.0",
           "System.Security.Principal.Windows": "4.3.0",
           "System.Text.Encoding.CodePages": "4.0.1",
           "System.Threading.ThreadPool": "4.0.10",
           "System.Threading.Timer": "4.3.0"
         },
         "runtime": {
-          "lib/netstandard1.6/MySql.Data.Core.dll": {}
+          "lib/netstandard1.6/MySql.Data.dll": {}
         },
         "compile": {
-          "lib/netstandard1.6/MySql.Data.Core.dll": {}
+          "lib/netstandard1.6/MySql.Data.dll": {}
         }
       },
       "MySqlConnector/0.7.3": {
@@ -3986,10 +3987,10 @@
       "serviceable": true,
       "sha512": "sha512-Be9T+hQDTK51bvqztBO0Iq2bkOE0vE0V44r0hA9VPGi/HafDykThbJhKgHY02QRlx0BhMfNclZVij8nR17vBgQ=="
     },
-    "Google.Protobuf/3.0.0-beta4": {
+    "Google.Protobuf/3.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-uBij/IkxC5L5Rla0xoRQTk+kPb4SkgOkbelsJcBMl6p0GsJ75h6S9zf6LsoOfh4bWRPlrK7eUHKpAKul0P6omQ=="
+      "sha512": "sha512-l5CH4IoWys8hIQR53F+nM3RpFOX12Jj9iXVOh30ejoz0TRHApzvAHc+5T5mGnMWa/vCVfYFZkhqStn+IuK8+5g=="
     },
     "Microsoft.AspNetCore/1.1.2": {
       "type": "package",
@@ -4456,10 +4457,10 @@
       "serviceable": true,
       "sha512": "sha512-Lw1/VwLH1yxz6SfFEjVRCN0pnflLEsWgnV4qsdJ512/HhTwnKXUG+zDQ4yTO3K/EJQemGoNaBHX5InISNKTzUQ=="
     },
-    "MySql.Data.core/7.0.4-IR-191": {
+    "MySql.Data/7.0.5-ir21": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-pVCkGOAqfUXl8Spf96vOSN8N+lweEyj0S4+YJJGj/8YCF8QocwmgeSdYRXG35rO7Pz1qQZlO0dlRYoTWwU5K0g=="
+      "sha512": "sha512-RmuyX4h63+3SOKegc2u6sXWsTNaI4PkHWTREjnLiHHe28CV0fxiJTFz4uzEGMdWCvL0KE5jPlnzGPo3hCV3c5g=="
     },
     "MySqlConnector/0.7.3": {
       "type": "package",

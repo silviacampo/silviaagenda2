@@ -14,7 +14,7 @@
 --version:1.0.0.0
 --informational-version:1.0.0
 --target-framework:.NETCoreApp,Version=v1.0
---reference:C:\Users\Silvia\.nuget\packages\Google.Protobuf\3.0.0-beta4\lib\netstandard1.0\Google.Protobuf.dll
+--reference:C:\Users\Silvia\.nuget\packages\Google.Protobuf\3.0.0\lib\netstandard1.0\Google.Protobuf.dll
 --reference:C:\Users\Silvia\.nuget\packages\Microsoft.ApplicationInsights\2.1.0\lib\dotnet5.4\Microsoft.ApplicationInsights.dll
 --reference:C:\Users\Silvia\.nuget\packages\Microsoft.ApplicationInsights.AspNetCore\1.0.0\lib\netstandard1.6\Microsoft.ApplicationInsights.AspNetCore.dll
 --reference:C:\Users\Silvia\.nuget\packages\Microsoft.AspNet.WebApi.Client\5.2.3\lib\portable-wp8+netcore45+net45+wp81+wpa81\System.Net.Http.Formatting.dll
@@ -119,8 +119,8 @@
 --reference:C:\Users\Silvia\.nuget\packages\Microsoft.VisualStudio.Web.BrowserLink.Loader\14.0.0\lib\netstandard1.5\Microsoft.VisualStudio.Web.BrowserLink.Loader.dll
 --reference:C:\Users\Silvia\.nuget\packages\Microsoft.Win32.Primitives\4.3.0\ref\netstandard1.3\Microsoft.Win32.Primitives.dll
 --reference:C:\Users\Silvia\.nuget\packages\Microsoft.Win32.Registry\4.3.0-preview1-24530-04\ref\netstandard1.3\Microsoft.Win32.Registry.dll
---reference:C:\Users\Silvia\.nuget\packages\MySql.Data.Core\7.0.4-IR-191\lib\netstandard1.6\MySql.Data.Core.dll
---reference:C:\Users\Silvia\.nuget\packages\MySql.Data.EntityFrameworkCore\7.0.4-ir-191\lib\netstandard1.6\MySql.Data.EntityFrameworkCore.dll
+--reference:C:\Users\Silvia\.nuget\packages\MySql.Data\7.0.5-ir21\lib\netstandard1.6\MySql.Data.dll
+--reference:C:\Users\Silvia\.nuget\packages\MySql.Data.EntityFrameworkCore\7.0.5-ir21\lib\netstandard1.6\MySql.Data.EntityFrameworkCore.dll
 --reference:C:\Users\Silvia\.nuget\packages\Newtonsoft.Json\9.0.1\lib\netstandard1.0\Newtonsoft.Json.dll
 --reference:C:\Users\Silvia\.nuget\packages\NuGet.Common\3.5.0-beta2-1484\lib\netstandard1.3\NuGet.Common.dll
 --reference:C:\Users\Silvia\.nuget\packages\NuGet.Configuration\3.5.0-beta2-1484\lib\netstandard1.3\NuGet.Configuration.dll

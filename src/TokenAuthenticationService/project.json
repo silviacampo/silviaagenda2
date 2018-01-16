@@ -18,7 +18,7 @@
     "OpenIddict.EntityFrameworkCore": "1.0.0-rc1-final",
     "Pomelo.EntityFrameworkCore.MySql": "1.1.0",
     "AspNet.Security.OAuth.Validation": "1.0.0",
-    "MySql.Data.core": "7.0.4-IR-191",
+    "MySql.Data": "7.0.5-IR21",
     "Microsoft.VisualStudio.Web.BrowserLink": "1.1.2",
     "microsoft.extensions.logging.debug": "1.1.2",
     "microsoft.aspnetcore.diagnostics.entityframeworkcore": "1.1.2",
